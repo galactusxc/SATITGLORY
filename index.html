@@ -659,7 +659,7 @@ function renderTeamPortal(){
 let el=document.getElementById('teamPortal');if(!el)return;let id=viewedTeamId||activeTeamId;if(!id){el.classList.add('hidden');el.innerHTML='';return}
 let t=getTeam(id),sp=teamSpace(id),canEdit=activeTeamId===id,logo=t.logo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2276%22 height=%2276%22%3E%3Crect width=%2276%22 height=%2276%22 rx=%2212%22 fill=%22%23696986%22/%3E%3C/svg%3E';
 let starters=sp.lineup.slice(0,7).map((p,i)=>({...p,idx:i})).filter(p=>(p.name||'').trim());
-let report=`<div class="lineup-report"><img class="teamlogo-large" src="${esc(logo)}" alt="โลโก้ทีม"><h2>${esc(t.name)}</h2><table class="report-table"><thead><tr><th colspan="4" style="text-align:center;color:#34334f;font-weight:800">Official! 7 Line-up</th></tr><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${starters.length?starters.map(p=>`<tr><td>${p.idx+1}</td><td>${esc(p.name)}</td><td>${esc(p.position||'—')}</td><td>${esc(p.number||'—')}</td></tr>`).join(''):`<tr><td colspan="4"><div class="report-empty">ยังไม่ได้บันทึกรายชื่อผู้เล่นตัวจริง</div></td></tr>`}</tbody></table>${sp.manager?`<p style="margin:10px 0 0;font-size:12px"><b>ผู้จัดการทีม:</b> ${esc(sp.manager)}</p>`:''}${sp.kitFormation?`<p style="margin:5px 0 0;font-size:12px"><b>สีเสื้อ / Formation:</b> ${esc(sp.kitFormation)}</p>`:''}</div>`;
+let report=`<div class="lineup-report"><img class="teamlogo-large" src="${esc(logo)}" alt="โลโก้ทีม"><h2>${esc(t.name)}</h2><table class="report-table"><thead><tr><th colspan="4" style="text-align:center;color:#34334f;font-weight:800">Official! 7 Line-up</th></tr><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${starters.length?starters.map(p=>`<tr><td>${p.idx+1}</td><td>${esc(p.name)}</td><td>${esc(p.position||'—')}</td><td>${esc(p.number||'—')}</td></tr>`).join(''):`<tr><td colspan="4"><div class="report-empty">ยังไม่ได้บันทึกรายชื่อผู้เล่นตัวจริง</div></td></tr>`}</tbody></table>${sp.manager?`<p style="margin:10px 0 0;font-size:12px"><b>ผู้จัดการทีม:</b> ${esc(sp.manager)}</p>`:''}${sp.coach?`<p style="margin:5px 0 0;font-size:12px"><b>ผู้ฝึกสอน:</b> ${esc(sp.coach)}</p>`:''}${sp.kitFormation?`<p style="margin:5px 0 0;font-size:12px"><b>สีเสื้อ / Formation:</b> ${esc(sp.kitFormation)}</p>`:''}</div>`;
 let publicAccess=`<div class="team-access-note"><b>🔒 พื้นที่สำหรับผู้ดูแลทีม</b><p class="foot">รายชื่อที่บันทึกไว้แสดงต่อผู้ใช้ทุกคน ส่วนการตั้งค่าสไตล์ทีม, สีเสื้อ, รูปแบบการเล่น และ Tactical Board ต้องกรอกรหัสทีมก่อน</p><button class="btn primary" onclick="openTeamLogin('${t.id}')">กรอกรหัสทีมเพื่อเปิดใช้งาน</button></div>`;
 if(!canEdit){el.classList.remove('hidden');el.innerHTML=`<div class="cardhead"><h2>♟️ พื้นที่ทีม / สโมสร · ${esc(t.name)}</h2><button class="btn sm" onclick="closeTeamView()">ปิด</button></div>${report}${publicAccess}`;return}
 let kitIntensity=Number(sp.kitIntensity||50);
@@ -668,7 +668,7 @@ let stripeA=kitIntensity>=50?'#f28c28':'#d6a05d',stripeB=kitIntensity>=50?'#7b3f
 let kitExtra=sp.kitColor==='mixed'?'background:linear-gradient(135deg,#e53935,#fdd835,#43a047,#1e88e5,#8e24aa)':sp.kitColor==='print'?'background:repeating-linear-gradient(135deg,#e53935 0 8px,#fdd835 8px 16px,#42a5f5 16px 24px)':`background:linear-gradient(135deg,transparent 0 43%,${stripeA} 44% 48%,transparent 49% 58%,${stripeB} 59% 63%,transparent 64%),${kitBase}`;
 let stylePanel=`<div class="team-style-box"><div class="team-style-head"><b>สไตล์ทีม</b><span class="team-style-badge">${esc(sp.teamStyle||'ยังไม่ได้เลือก')}</span></div><select class="control" onchange="setTeamStyle('${t.id}',this.value)"><option value="">— เลือกสไตล์ทีม —</option>${TEAM_STYLES.map(x=>`<option value="${esc(x[0])}" ${sp.teamStyle===x[0]?'selected':''}>${esc(x[0])}</option>`).join('')}</select><p class="team-style-desc">${esc(styleDesc(sp.teamStyle)||'เลือกสไตล์เพื่อกำหนดแนวทางการเล่นของทีม')}</p></div>`;
 let kitPanel=`<div class="team-style-box"><div class="team-style-head"><b>สีเสื้อ</b><span class="team-style-badge">${esc(kitLabel(sp.kitColor))}</span></div><select class="control" onchange="setKitColor('${t.id}',this.value)">${KIT_COLORS.map(x=>`<option value="${x[0]}" ${sp.kitColor===x[0]?'selected':''}>${esc(x[1])}</option>`).join('')}</select><div class="kit-preview"><span class="kit-symbol ${kitClass(sp.kitColor)} ${sp.kitColor==='none'?'none':''}" style="${sp.kitColor==='none'?'':kitExtra};opacity:${0.35+0.65*(kitIntensity/100)}"></span><span class="kit-label">${esc(kitLabel(sp.kitColor))}</span></div><div class="slider-row"><label><span>ปรับสีหลอด</span><b id="kitIntensityVal">${kitIntensity}%</b><span>เข้มไปอ่อน</span></label><input type="range" min="0" max="100" value="${kitIntensity}" oninput="document.getElementById('kitIntensityVal').textContent=this.value+'%';document.getElementById('kitPreviewSymbol').style.opacity=(.35+.65*this.value/100)" onchange="setKitIntensity('${t.id}',this.value)" style="background:linear-gradient(90deg,#d95b1a,#f28c28,#d6a05d,#795548,#5b3a29)"></div><div class="kit-preview"><span id="kitPreviewSymbol" class="kit-symbol" style="${kitExtra};opacity:${0.35+0.65*(kitIntensity/100)}">╱╲</span><span class="kit-label">หลังบันทึก: เส้นทะแยงเฉียงสองสี</span></div></div>`;
-let editor=`<button class="btn primary lineup-edit-toggle" onclick="teamEditorOpen=!teamEditorOpen;renderTeamPortal()">${teamEditorOpen?'ย่อ / ซ่อนแบบฟอร์ม':'แก้ไขและเพิ่มรายชื่อ'}</button>${teamEditorOpen?`<div class="lineup-editor"><p class="foot">กรอกข้อมูลตามเดิม แล้วกด “บันทึก Line-up” เพื่อเผยแพร่เป็นรายงานด้านบน</p><div class="tablewrap"><table class="lineup-table"><thead><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${Array.from({length:7},(_,i)=>lineupRow(sp,i)).join('')}</tbody></table></div><div class="field"><label>ผู้จัดการทีม</label><input class="control" value="${esc(sp.manager)}" onchange="updateTeamSpace('${t.id}','manager',this.value)"></div><div class="field"><label>สีเสื้อ / Formation</label><input class="control" value="${esc(sp.kitFormation)}" placeholder="เช่น ม่วง / 2-3-1" onchange="updateTeamSpace('${t.id}','kitFormation',this.value)"></div><details class="sectiongap"><summary>รายชื่อสำรอง (ไม่บังคับ) · 11 คน</summary><div class="tablewrap"><table class="lineup-table"><thead><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${Array.from({length:11},(_,i)=>lineupRow(sp,i+7)).join('')}</tbody></table></div></details><div class="actions" style="margin:12px 0"><button class="btn primary" onclick="saveTeamSpace('${t.id}')">บันทึก Line-up</button><button class="btn" onclick="resetLineup('${t.id}')">รีเซตไลน์อัพ</button></div><span class="foot">หมายเลขซ้ำ: ติ๊กช่อง “หมายเลขเสื้อซ้ำกัน” ของแถวนั้น</span></div>`:''}`;
+let editor=`<button class="btn primary lineup-edit-toggle" onclick="teamEditorOpen=!teamEditorOpen;renderTeamPortal()">${teamEditorOpen?'ย่อ / ซ่อนแบบฟอร์ม':'แก้ไขและเพิ่มรายชื่อ'}</button>${teamEditorOpen?`<div class="lineup-editor"><p class="foot">กรอกข้อมูลตามเดิม แล้วกด “บันทึก Line-up” เพื่อเผยแพร่เป็นรายงานด้านบน</p><div class="tablewrap"><table class="lineup-table"><thead><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${Array.from({length:7},(_,i)=>lineupRow(sp,i)).join('')}</tbody></table></div><div class="field"><label>ผู้จัดการทีม</label><input class="control" value="${esc(sp.manager)}" onchange="updateTeamSpace('${t.id}','manager',this.value)"></div><div class="field"><label>ผู้ฝึกสอน</label><input class="control" value="${esc(sp.coach||'')}" onchange="updateTeamSpace('${t.id}','coach',this.value)"></div><div class="field"><label>สีเสื้อ / Formation</label><input class="control" value="${esc(sp.kitFormation)}" placeholder="เช่น ม่วง / 2-3-1" onchange="updateTeamSpace('${t.id}','kitFormation',this.value)"></div><details class="sectiongap"><summary>รายชื่อสำรอง (ไม่บังคับ) · 11 คน</summary><div class="tablewrap"><table class="lineup-table"><thead><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${Array.from({length:11},(_,i)=>lineupRow(sp,i+7)).join('')}</tbody></table></div></details><div class="actions" style="margin:12px 0"><button class="btn primary" onclick="saveTeamSpace('${t.id}')">บันทึก Line-up</button><button class="btn" onclick="resetLineup('${t.id}')">รีเซตไลน์อัพ</button></div><span class="foot">หมายเลขซ้ำ: ติ๊กช่อง “หมายเลขเสื้อซ้ำกัน” ของแถวนั้น</span></div>`:''}`;
 let header=`<div class="cardhead"><div><h2>♟️ ทีมของฉัน · ${esc(t.name)}</h2><div class="foot">กดเพื่อเข้าสู่พื้นที่ทีม / สโมสร</div></div><div class="team-header-side"><span class="team-style-badge">• ${esc(sp.teamStyle||'ยังไม่ได้เลือก')}</span><button class="btn sm" onclick="lockTeam()">ออกจากพื้นที่ทีม</button><button class="btn sm" onclick="closeTeamView()">ปิด</button></div></div>`;
 el.classList.remove('hidden');el.innerHTML=header+`<div class="team-style-grid">${stylePanel}${kitPanel}</div>${report}${editor}${tacticalSliders(t.id,sp)}${boardHTML(t.id,'main','Tactical Board','วางแผนเกมรุก · วงกลมผู้เล่น 3 แก้ชื่อได้ · กดวงกลมเพื่อเพิ่มเส้นได้สูงสุด 2 เส้น · เส้นทึบ/เส้นปะ · กากบาทสูงสุด 7 อัน')}${boardHTML(t.id,'corner','Tactical Board (2)','กระดานวางแผนลูกเตะมุมและฟรีคิก')}${boardHTML(t.id,'defense','Tactical Board (3)','สำหรับวางแผนเกมรับ')}<section class="card sectiongap"><h2>📣 Matchday Notes</h2><div class="field"><textarea id="teamNoteInput" class="control" placeholder="พิมพ์ข้อความประกาศหน้างาน"></textarea></div><button class="btn primary sm" onclick="postTeamNote('${t.id}')">ประกาศ / แปะข้อความ</button><div class="taglist" style="margin-top:10px">${(state.teamNotes[t.id]||[]).map((n,i)=>`<span class="tagchip">[${esc(n.text)}] <small class="foot">${esc(n.time)}</small> <button class="btn sm" onclick="deleteTeamNote('${t.id}',${i})">อ่านแล้ว · ลบ</button></span>`).join('')}</div></section><section class="card sectiongap"><h2>📝 Attendance Status</h2><div class="field"><label>ชื่อ</label><input id="attName" class="control" placeholder="ชื่อที่ใช้เรียก"></div><div class="field"><label>สถานะ</label><select id="attStatus" class="control"><option>มาแน่</option><option>มาสาย</option><option>ไม่ชัวส์</option><option>ไม่มา</option><option>รอคอนเฟิร์ม</option></select></div><button class="btn primary sm" onclick="postAttendance('${t.id}')">บันทึกสถานะ</button><div class="taglist" style="margin-top:10px">${(state.attendance[t.id]||[]).map((a,i)=>`<span class="tagchip">[${esc(a.name)} ${esc(a.status)}] <small class="foot">${esc(a.time)}</small> <button class="btn sm" onclick="deleteAttendance('${t.id}',${i})">ลบ</button></span>`).join('')}</div></section>${canEdit&&isAdmin?`<section class="card sectiongap"><h2>บันทึกโปรแกรมทีม (Admin เท่านั้น)</h2><textarea class="control" id="adminTeamNote" placeholder="ข้อความโปรแกรมหรือบันทึกเฉพาะทีม">${esc(state.teamAdminNotes[t.id]||'')}</textarea><button class="btn primary sm" onclick="saveAdminTeamNote('${t.id}')">บันทึกถาวร</button></section>`:''}`;
 }
@@ -898,7 +898,7 @@ render=function(){
 };
 
 // Team labels are concise on the home match card; all team names are clickable portals.
-const TEAM_SHORT={a1:'สาธิต มช. A',a2:'นวมินทร์ จูเนียร์',a3:'มงฟอร์ต',a4:'วารี',b1:'สาธิต มช. B',b2:'นวมินทร์ เอฟซี',b3:'ยุพราช',b4:'ดาราวิทยาลัย'};
+const TEAM_SHORT={a1:'สาธิตมช. ก.',a2:'นวมินทร์ จูเนียร์',a3:'มงฟอร์ตฯ',a4:'วารีเชียงใหม่',b1:'สาธิตมช.ข.',b2:'นวมินทร์ เอฟซี',b3:'ยุพราชวิทยาลัย',b4:'ดาราวิทยาลัย'};
 function matchHTML(m,opts={}){
   const done=m.homeScore!==null&&m.awayScore!==null;
   const date=({'2026-11-22':'อาทิตย์ 22 พ.ย.','2026-11-29':'อาทิตย์ 29 พ.ย.','2026-12-05':'เสาร์ 5 ธ.ค.','2026-12-06':'อาทิตย์ 6 ธ.ค.'})[m.date]||m.date;
@@ -3246,6 +3246,613 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
  .matchday-meta .meta-cell>b{font-size:9px}.matchday-meta .meta-value{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.satitu-hero-page{animation:none}}
+</style>
+
+
+<script id="satit-youth-cup-menu-restoration-v3">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const safe=v=>typeof esc==='function'?esc(v):String(v??'');
+ const teamShort={a1:'สาธิตมช. ก.',a2:'นวมินทร์ จูเนียร์',a3:'มงฟอร์ตฯ',a4:'วารีเชียงใหม่',b1:'สาธิตมช.ข.',b2:'นวมินทร์ เอฟซี',b3:'ยุพราชวิทยาลัย',b4:'ดาราวิทยาลัย'};
+ const statusOptions=[
+  ['Upcoming','กำลังจะเริ่ม...'],
+  ['Live','◉ Live!'],
+  ['Live2','◉ Live! (ครึ่งหลัง)'],
+  ['Finished','ยืนยันผลและเสร็จสิ้น']
+ ];
+ function ensureState(){
+  state.matchStatuses=state.matchStatuses||{};
+  (state.fixtures||[]).forEach((m,i)=>{if(!state.matchStatuses[i])state.matchStatuses[i]='Upcoming'});
+  state.platformSettings=state.platformSettings||{theme:'normal',notifications:true,sound:true};
+  state.messages=Array.isArray(state.messages)?state.messages:[];
+  state.teamSpaces=state.teamSpaces||{};
+ }
+ ensureState();
+
+ // Create restored public pages without replacing any existing tournament page or state.
+ function addPage(id,html){
+  if($(id))return;
+  const node=document.createElement('main');node.id=id;node.className='page';node.innerHTML=html;
+  const home=$('home');if(home?.parentNode)home.parentNode.insertBefore(node,home.nextSibling);
+ }
+ addPage('settings',`
+  <div class="eyebrow">PLATFORM PREFERENCES</div><h1 class="title">⚙️ การตั้งค่าการใช้งาน</h1>
+  <section class="card setting-card"><div class="cardhead"><h2>ธีมแพลตฟอร์ม</h2><span class="pill">2 รูปแบบ</span></div>
+   <p class="foot">เลือกธีมปกติหรือธีมมืด ปุ่มเลื่อนจะเปลี่ยนรูปแบบการแสดงผลทันที</p>
+   <div class="setting-row"><div><b>ธีมปัจจุบัน</b><small id="themeStatus">ปกติ</small></div><label class="switch"><input id="themeToggle" type="checkbox" onchange="setPlatformTheme(this.checked)"><span class="switch-track"></span></label></div>
+  </section>
+  <section class="card setting-card sectiongap"><div class="cardhead"><h2>การแจ้งเตือน</h2></div>
+   <div class="setting-row"><div><b>การแจ้งเตือนภายในแอป</b><small>เปิดหรือปิดการแจ้งเตือนในแพลตฟอร์ม</small></div><label class="switch"><input id="notifyToggle" type="checkbox" onchange="setPlatformSetting('notifications',this.checked)"><span class="switch-track"></span></label></div>
+   <div class="setting-row"><div><b>เสียงแจ้งเตือน</b><small>เปิดหรือปิดเสียงแจ้งเตือน</small></div><label class="switch"><input id="soundToggle" type="checkbox" onchange="setPlatformSetting('sound',this.checked)"><span class="switch-track"></span></label></div>
+  </section>`);
+ addPage('venue',`
+  <div class="eyebrow">VENUE & DIRECTIONS</div><h1 class="title">📍 แผนที่สนามและระบบนำทาง</h1>
+  <section class="card"><h2>สนามโรงเรียนสาธิตมหาวิทยาลัยเชียงใหม่</h2><p class="muted">สนามแข่งขัน SATIT CMU YOUTH CUP 2026</p>
+   <div class="map-preview">📍 สนามสาธิต มช.</div>
+   <a class="btn primary" href="https://maps.app.goo.gl/1pWY6EuHEYenq5QG9" target="_blank" rel="noopener">เปิด Google Maps และนำทาง ↗</a>
+  </section>`);
+ addPage('message',`
+  <div class="eyebrow">MESSAGE TO THE FIELD MANAGER</div><h1 class="title">📩 ติดต่อผู้จัดการสนาม</h1>
+  <section class="card contact-card"><div class="contact-logo"><img src="images/Ib.webp" alt="ข้อความถึงผู้จัดการสนาม" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src='images/Ib.wepb'}else if(this.dataset.alt==='1'){this.dataset.alt='2';this.src='images/ib.png'}else{this.style.display='none';this.parentElement.textContent='✉️'}"></div>
+   <p class="muted">ส่งข้อความหรือสอบถามข้อมูลถึงผู้จัดการสนามโดยตรง</p>
+   <div class="field"><label>ชื่อผู้ติดต่อ</label><input id="publicMsgName" class="control" maxlength="80" placeholder="ชื่อของคุณ"></div>
+   <div class="field"><label>หัวข้อ</label><select id="publicMsgType" class="control"><option>สอบถามทั่วไป</option><option>สอบถามการแข่งขัน</option><option>แจ้งปัญหาการใช้งาน</option><option>ติดต่อผู้จัดการสนาม</option><option>ข้อเสนอแนะ</option></select></div>
+   <div class="field"><label>ข้อความ</label><textarea id="publicMsgText" class="control" rows="5" maxlength="2000" placeholder="พิมพ์ข้อความที่ต้องการส่งถึงผู้จัดการสนาม"></textarea></div>
+   <button class="btn primary" onclick="sendPublicManagerMessage()">ส่งข้อความถึงผู้จัดการสนาม</button>
+   <p class="foot">ข้อความจะเข้าสู่กล่องข้อความของผู้ดูแลระบบเมื่อฐานข้อมูล Supabase อนุญาตให้บันทึกข้อความได้</p>
+  </section>`);
+
+ // Move the existing team portal page content and all existing tools are preserved.
+ const oldMap=document.querySelector('#home .map-location-card');if(oldMap)oldMap.remove();
+ const oldMini=document.querySelector('#home section.card:has(#miniStandings)');if(oldMini)oldMini.remove();
+ // Home rules remain the final home card as requested.
+ const homeGrid=document.querySelector('#home .grid');
+ const rules=homeGrid?.querySelector('section:has(#leagueRules)');
+ if(rules&&homeGrid.lastElementChild!==rules)homeGrid.appendChild(rules);
+
+ // Put all requested destinations inside the hamburger menu, including the restored image assets.
+ const drawerItems=[
+  ['schedule','Pro.webp','▦ โปรแกรมและผลการแข่งขัน','▦'],
+  ['standings','table.webp','ตารางคะแนน','🏆'],
+  ['teams','team.webp','ทีม / สโมสร · 8 ทีม','♟️'],
+  ['honors','flag.webp','เกียรติยศทีม','⚜️'],
+  ['settings','settings.webp','การตั้งค่าการใช้งาน','⚙️'],
+  ['venue','map.webp','แผนที่สนามและนำทาง','📍'],
+  ['message','Ib.webp','ส่งข้อความถึงผู้จัดการสนาม','✉️'],
+  ['inbox','Ib.webp','กล่องข้อความผู้ดูแลระบบ','📩'],
+  ['home','Home.webp','หน้าแรก','⌂']
+ ];
+ function paintDrawer(){
+  const host=$('drawerNav');if(!host)return;
+  host.innerHTML=drawerItems.map(([id,img,label,emoji])=>
+   `<button class="navitem" onclick="go('${id}')"><img class="navico" src="images/${img}" alt="" onerror="if(!this.dataset.alt){this.dataset.alt='1';this.src=this.src.replace('.webp','.wepb')}else if(this.dataset.alt==='1'){this.dataset.alt='2';this.src=this.src.replace('.wepb','.png')}else{this.style.display='none';this.nextElementSibling.style.display='inline-grid'}"><span class="nav-fallback">${emoji}</span><span>${label}</span></button>`
+  ).join('');
+ }
+ const oldGo=window.go;
+ window.go=function(id){
+  if(id==='teams'&&typeof viewedTeamId!=='undefined'&&viewedTeamId){const p=$('teamPortal');}
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.go===id));
+  $('drawerbg')?.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='teams'&&typeof renderTeams==='function')renderTeams();
+  if(id==='standings'&&typeof renderStandingsPage==='function')renderStandingsPage();
+  if(id==='schedule'&&typeof renderPhase==='function')renderPhase();
+  if(id==='inbox'&&typeof renderInbox==='function')renderInbox();
+  if(id==='settings')renderPlatformSettings();
+ };
+
+ // Remove standings from bottom navigation; keep the compact Home + Menu navigation.
+ const bottom=$('.bottominner');
+ if(bottom){
+  bottom.innerHTML=`<button class="tab active" data-go="home" onclick="go('home')"><span class="ico">⌂</span>หน้าแรก</button><button class="tab" onclick="toggleDrawer()"><span class="ico">☰</span>เมนู</button>`;
+ }
+
+ // Admin Workspace: remove fees, MONER orders and photo-announcement shortcuts.
+ function updateAdminWorkspace(){
+  const box=$('adminWorkspaceLinks');if(!box)return;
+  box.classList.remove('adminonly');
+  const tag=box.querySelector('.taglist');if(tag)tag.style.display=isAdmin?'flex':'none';
+  if(tag)tag.innerHTML=`<button class="tagchip" onclick="go('honors')">⚜️ เกียรติยศ</button>
+   <button class="tagchip" onclick="go('schedule')">▦ โปรแกรม / สกอร์</button>
+   <button class="tagchip" onclick="go('teams')">♟️ ทีม / รายชื่อ</button>
+   <button class="tagchip" onclick="go('inbox')">📩 ข้อความเข้า</button>`;
+  if(!$('adminWorkspaceLogin')){
+   const login=document.createElement('div');login.id='adminWorkspaceLogin';login.className='admin-login-area';
+   login.innerHTML=`<div class="cardhead"><h3>🔐 เข้าสู่ระบบผู้ดูแล</h3><span class="pill">ADMIN MODE</span></div>
+    <p class="foot">เข้าสู่ระบบด้วยบัญชี Supabase Auth ที่ได้รับสิทธิ์ผู้ดูแลเท่านั้น</p>
+    <button class="btn primary" onclick="adminAction()">Log IN · เข้าสู่ระบบ Admin</button>
+    <button class="btn" onclick="logout()" style="display:${isAdmin?'inline-flex':'none'}">ออกจากระบบ</button>`;
+   box.appendChild(login);
+  }
+  const logoutBtn=box.querySelector('#adminWorkspaceLogin button:nth-of-type(2)');if(logoutBtn)logoutBtn.style.display=isAdmin?'inline-flex':'none';
+ }
+
+ // Match display: full team names are abbreviated only in the fixture rows, logos are compact,
+ // home and away clubs remain anchored to the left and right edges, with kick-off time centered.
+ window.matchMarkup=function(m,compact=false){
+  const a=team(m.a),b=team(m.b),ko=m.i>=12,done=m.homeScore!=null&&m.awayScore!=null;
+  const names={'a1':'สาธิตมช. ก.','a2':'นวมินทร์ จูเนียร์','a3':'มงฟอร์ตฯ','a4':'วารีเชียงใหม่','b1':'สาธิตมช.ข.','b2':'นวมินทร์ เอฟซี','b3':'ยุพราชวิทยาลัย','b4':'ดาราวิทยาลัย'};
+  const an=a?(names[a.id]||a.name):({'A1':'อันดับ 1 สาย A','A2':'อันดับ 2 สาย A','B1':'อันดับ 1 สาย B','B2':'อันดับ 2 สาย B','L13':'ผู้แพ้คู่ 13','L14':'ผู้แพ้คู่ 14','W13':'ผู้ชนะคู่ 13','W14':'ผู้ชนะคู่ 14'}[KO_ROWS[m.i-12]?.a]||'รอทีม');
+  const bn=b?(names[b.id]||b.name):({'A1':'อันดับ 1 สาย A','A2':'อันดับ 2 สาย A','B1':'อันดับ 1 สาย B','B2':'อันดับ 2 สาย B','L13':'ผู้แพ้คู่ 13','L14':'ผู้แพ้คู่ 14','W13':'ผู้ชนะคู่ 13','W14':'ผู้ชนะคู่ 14'}[KO_ROWS[m.i-12]?.b]||'รอทีม');
+  const status=state.matchStatuses?.[m.i]||'Upcoming';
+  const label=(statusOptions.find(x=>x[0]===status)||statusOptions[0])[1];
+  const live=status==='Live'||status==='Live2';
+  const statusUI=isAdmin?`<select class="status-select match-status-select" aria-label="สถานะการแข่งขัน" onchange="setCupMatchStatus(${m.i},this.value)">${statusOptions.map(([v,l])=>`<option value="${v}" ${v===status?'selected':''}>${l}</option>`).join('')}</select>`:`<span class="match-status-label ${live?'is-live':''} ${status==='Finished'?'is-finished':''}">${label}</span>`;
+  const score=done?`${m.homeScore} : ${m.awayScore}`:'— : —';
+  const time=(m.start||'').replace(':','.');
+  const date=m.date==='2026-12-19'?'19 ธ.ค. 2569':'20 ธ.ค. 2569';
+  const logo=(t,n)=>t?`<span class="teamlink-name" role="link" tabindex="0" onclick="openTeamPublic('${t.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTeamPublic('${t.id}')}"><img src="${safe(t.logo||'')}" alt="">${safe(n)}</span>`:`<span>${safe(n)}</span>`;
+  const edit=isAdmin?`<div class="ko-admin match-admin-tools">
+   <label>${safe(an)}<input type="number" min="0" max="99" value="${state.scoreDrafts?.[m.i]?.homeScore??m.homeScore??''}" oninput="setScore(${m.i},'homeScore',this.value)"></label>
+   <b>:</b><label>${safe(bn)}<input type="number" min="0" max="99" value="${state.scoreDrafts?.[m.i]?.awayScore??m.awayScore??''}" oninput="setScore(${m.i},'awayScore',this.value)"></label>
+   <button class="btn primary sm" onclick="confirmScore(${m.i})">บันทึกผล</button>
+   <button class="btn sm" onclick="clearScore(${m.i})">ล้าง</button>
+   <button class="btn sm" onclick="openMatchDetail(${m.i})">เหตุการณ์</button>
+  </div>`:'';
+  const badge=ko?(m.i<14?'SEMI-FINAL':m.i===14?'3RD PLACE':'FINAL'):(m.note||'GROUP STAGE');
+  return `<article class="match ${live?'match-live-special':''} ${status==='Finished'?'match-finished':''}">
+   <div class="matchtop"><span>คู่ที่ ${m.i+1} · ${date}</span><span class="match-status-wrap">${statusUI}</span></div>
+   <div class="fixture-row"><div class="fixture-club fixture-home">${logo(a,an)}</div><div class="fixture-centre"><b class="fixture-time">${safe(time)}</b><strong class="score">${score}</strong></div><div class="fixture-club fixture-away">${logo(b,bn)}</div></div>
+   ${!compact?`<div class="foot fixture-foot">${safe(badge)} · ${safe(m.end||'')}</div>`:''}
+   ${typeof renderMatchEvents==='function'&&a&&b?renderMatchEvents(m.i):''}${edit}
+  </article>`;
+ };
+
+ window.setCupMatchStatus=async function(i,v){
+  if(!isAdmin)return;
+  if(!statusOptions.some(x=>x[0]===v))return;
+  const m=state.fixtures[i];if(!m)return;
+  if(v==='Finished'){
+   const draft=state.scoreDrafts?.[i]||{};
+   const h=Object.prototype.hasOwnProperty.call(draft,'homeScore')?draft.homeScore:m.homeScore;
+   const a=Object.prototype.hasOwnProperty.call(draft,'awayScore')?draft.awayScore:m.awayScore;
+   if(h==null||a==null||h===''||a===''){toast('กรอกสกอร์ทั้งสองทีมก่อนยืนยันผล');return render()};
+   m.homeScore=Number(h);m.awayScore=Number(a);m.confirmed=true;delete state.scoreDrafts[i];
+  }
+  state.matchStatuses[i]=v;
+  try{
+   localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state));
+   if(isAdmin&&typeof saveCloud==='function')await saveCloud();
+   render();
+   toast(v==='Finished'?'ยืนยันผลและปิดการแข่งขันแล้ว':'อัปเดตสถานะการแข่งขันแล้ว');
+  }catch(e){console.error(e);toast('บันทึกสถานะไม่สำเร็จ: '+(e.message||''))}
+ };
+ // Make old status callback route to the four-state system.
+ window.setMatchStatus=function(i,v){return window.setCupMatchStatus(i,v==='Live!'?'Live':v==='Upcoming'?'Upcoming':v==='Finished'?'Finished':v)};
+
+ // Team stats and match list are added around the existing full team profile, retaining the original
+ // lineup editor, tactical boards and manager/coach fields.
+ const baseTeamPortal=window.renderTeamPortal;
+ window.renderTeamPortal=function(){
+  if(typeof baseTeamPortal==='function')baseTeamPortal();
+  const el=$('teamPortal'),id=(typeof viewedTeamId!=='undefined'&&viewedTeamId)||(typeof activeTeamId!=='undefined'&&activeTeamId);
+  if(!el||!id||el.classList.contains('hidden'))return;
+  const played=schedule().filter(m=>(m.a===id||m.b===id)&&m.homeScore!=null&&m.awayScore!=null);
+  let w=0,d=0,l=0,gf=0,ga=0;
+  played.forEach(m=>{const home=m.a===id,forGoals=Number(home?m.homeScore:m.awayScore),against=Number(home?m.awayScore:m.homeScore);gf+=forGoals;ga+=against;if(forGoals>against)w++;else if(forGoals===against)d++;else l++});
+  const upcoming=schedule().filter(m=>m.a===id||m.b===id);
+  const stats=`<section class="team-stat-panel"><div class="team-profile-stats">
+   <div><b>${played.length}</b><small>ลงเล่น</small></div><div><b>${gf}</b><small>ประตูที่ยิงได้</small></div><div><b>${ga}</b><small>เสียประตู</small></div><div><b>${w}</b><small>ชนะ</small></div><div><b>${d}</b><small>เสมอ</small></div><div><b>${l}</b><small>แพ้</small></div>
+  </div></section>`;
+  const fixtures=`<section class="card sectiongap team-fixtures"><div class="cardhead"><h2>▦ โปรแกรมและผลการแข่งขันของทีม</h2><span class="pill">${upcoming.length} นัด</span></div>${upcoming.map(m=>window.matchMarkup(m,true)).join('')}</section>`;
+  const head=el.querySelector('.cardhead');
+  if(head)head.insertAdjacentHTML('afterend',stats);
+  const tactical=el.querySelector('.tactical-board-wrap')||el.querySelector('.team-style-grid')||el.lastElementChild;
+  if(tactical)tactical.insertAdjacentHTML('beforebegin',fixtures);else el.insertAdjacentHTML('beforeend',fixtures);
+ };
+
+ // Durable rules: keep textarea values on rerender and write through the authenticated cloud save.
+ window.saveLeagueRules=async function(){
+  if(!isAdmin)return toast('กรุณาเข้าสู่ระบบ Admin ก่อน');
+  const input=$('leagueRulesInput');state.rules=(input?.value||'').trim();
+  try{
+   localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state));
+   if(cloud&&typeof saveCloud==='function')await saveCloud();
+   const display=$('leagueRules');if(display)display.textContent=state.rules||'รอแอดมินประกาศกติกาการแข่งขัน';
+   toast('บันทึกกติกาและประกาศแล้ว');
+  }catch(e){console.error(e);toast('บันทึกไม่สำเร็จ: '+(e.message||'ตรวจสอบ Supabase/RLS'))}
+ };
+
+ // Contact page sends to the existing league_inbox table; inbox is visible only to Admin.
+ window.sendPublicManagerMessage=async function(){
+  const name=$('publicMsgName')?.value.trim(),type=$('publicMsgType')?.value,text=$('publicMsgText')?.value.trim();
+  if(!name||!text)return toast('กรุณากรอกชื่อและข้อความก่อนส่ง');
+  const ok=await submitMessage(type||'ติดต่อผู้จัดการสนาม',name,text);
+  if(ok){$('publicMsgName').value='';$('publicMsgText').value='';}
+ };
+
+ // Theme and notification preferences are device-local settings (not tournament data).
+ window.setPlatformTheme=function(dark){
+  state.platformSettings=state.platformSettings||{};
+  state.platformSettings.theme=dark?'dark':'normal';
+  localStorage.setItem('satit-platform-settings',JSON.stringify(state.platformSettings));
+  applyPlatformTheme();renderPlatformSettings();
+ };
+ window.setPlatformSetting=function(key,value){
+  if(!['notifications','sound'].includes(key))return;
+  state.platformSettings=state.platformSettings||{};
+  state.platformSettings[key]=!!value;
+  localStorage.setItem('satit-platform-settings',JSON.stringify(state.platformSettings));
+  renderPlatformSettings();
+ };
+ function applyPlatformTheme(){
+  const dark=state.platformSettings?.theme==='dark';
+  document.body.classList.toggle('satit-dark-mode',dark);
+ }
+ window.renderPlatformSettings=function(){
+  try{const saved=JSON.parse(localStorage.getItem('satit-platform-settings')||'{}');state.platformSettings={...(state.platformSettings||{}),...saved}}catch(e){}
+  const p=state.platformSettings||{};
+  if($('themeToggle'))$('themeToggle').checked=p.theme==='dark';
+  if($('themeStatus'))$('themeStatus').textContent=p.theme==='dark'?'มืด':'ปกติ';
+  if($('notifyToggle'))$('notifyToggle').checked=p.notifications!==false;
+  if($('soundToggle'))$('soundToggle').checked=p.sound!==false;
+  applyPlatformTheme();
+ };
+
+ // Restore drawer items and admin workspace after every legacy render pass.
+ const oldRender=window.render;
+ window.render=function(){
+  if(typeof oldRender==='function')oldRender();
+  paintDrawer();updateAdminWorkspace();renderPlatformSettings();
+ };
+
+ // Make admin message page refresh its contents and ensure all 8 clubs are shown.
+ const oldRenderTeams=window.renderTeams;
+ window.renderTeams=function(){if(typeof oldRenderTeams==='function')oldRenderTeams();};
+
+ // Ensure current statuses are persisted locally and reflected on all match rows.
+ (state.fixtures||[]).forEach((m,i)=>{if(!state.matchStatuses[i])state.matchStatuses[i]='Upcoming'});
+ try{localStorage.setItem('satitu-youth-cup-state-v1',JSON.stringify(state.platformSettings||{}))}catch(e){}
+ paintDrawer();updateAdminWorkspace();renderPlatformSettings();
+ setTimeout(()=>{try{paintDrawer();updateAdminWorkspace();renderPlatformSettings();if(typeof render==='function')render()}catch(e){console.error('Menu restoration patch:',e)}},700);
+})();
+</script>
+<style id="satit-youth-cup-menu-restoration-style">
+/* Drawer navigation */
+.navitem{display:flex!important;align-items:center;gap:10px!important;padding:11px 10px!important}
+.navitem .navico{width:28px!important;height:28px!important;object-fit:contain!important}
+.nav-fallback{display:none;place-items:center;width:28px;height:28px;flex:none;font-size:18px}
+.navitem span:last-child{font-weight:650}
+#home .map-location-card,#home section.card:has(#miniStandings){display:none!important}
+#home .grid>section:has(#leagueRules){order:99}
+#standings .title,#teams .title,#honors .title{margin-top:5px}
+.teamlogo,.match .crest{width:34px!important;height:34px!important}
+.teamlogo-large{width:82px!important;height:82px!important;display:block;margin:0 auto 10px!important;object-fit:contain}
+.hero .hero-logos img{width:50px!important;height:50px!important}
+.match-head-actions img{width:26px!important;height:26px!important}
+/* Match layout */
+.fixture-row{display:grid;grid-template-columns:minmax(0,1fr) 88px minmax(0,1fr);gap:8px;align-items:center}
+.fixture-club{min-width:0;display:flex;align-items:center}
+.fixture-home{justify-content:flex-start;text-align:left}
+.fixture-away{justify-content:flex-end;text-align:right}
+.fixture-club .teamlink-name{display:flex;align-items:center;gap:6px;min-width:0;text-decoration:none}
+.fixture-home .teamlink-name{flex-direction:row}
+.fixture-away .teamlink-name{flex-direction:row-reverse}
+.fixture-club img{width:30px!important;height:30px!important;object-fit:contain;flex:none}
+.fixture-club .teamlink-name{font-size:12px;font-weight:750;line-height:1.3}
+.fixture-centre{text-align:center;display:grid;gap:3px;justify-items:center}
+.fixture-time{font:900 15px Inter,sans-serif;color:#7c5a35;letter-spacing:.02em}
+.fixture-centre .score{font-size:18px!important;min-width:0!important}
+.match-status-wrap{display:flex;align-items:center;justify-content:flex-end}
+.match-status-label{font-size:10px;font-weight:800;padding:5px 9px;border-radius:8px;background:#f1f0f4;color:#686579}
+.match-status-label.is-finished{background:#e8f5ed;color:#167342}
+.match-status-label.is-live{color:#e51e35;background:transparent;animation:statusBlink .8s infinite}
+.match-status-select{max-width:210px!important;width:auto!important;font-size:10px!important;min-height:30px!important;padding:4px 7px!important}
+.match-live-special{background:linear-gradient(110deg,#4C4B73 0%,#15A8FA 100%)!important;border-color:#4C4B73!important;color:#fff!important}
+.match-live-special .matchtop,.match-live-special .fixture-time,.match-live-special .club,.match-live-special .score,.match-live-special .fixture-foot{color:#fff!important}
+.match-live-special .fixture-time{color:#fff!important}
+.match-live-special .match-status-label{background:transparent;color:#ff263b!important}
+.match-live-special .match-status-select{background:#fff!important;color:#24243a!important}
+.match-live-special .teamlink-name{color:#fff!important}
+@keyframes statusBlink{50%{opacity:.2}}
+.match-finished{border-color:#d8e9df!important}
+.match-admin-tools{display:flex;align-items:end;gap:7px;flex-wrap:wrap;margin-top:10px}
+.match-admin-tools label{display:grid;gap:4px;font-size:10px;min-width:90px}
+.match-admin-tools input{width:76px;min-height:35px;border:1px solid #dcdbe5;border-radius:8px;padding:6px}
+.match .match-event-display{color:inherit}
+.team-stat-panel{margin:10px 0}
+.team-fixtures .match{margin:8px 0}
+.team-fixtures .fixture-foot{display:none}
+/* Settings switches */
+.setting-card{max-width:760px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 0;border-top:1px solid #e9e7ee}
+.setting-row>div{display:grid;gap:4px}
+.setting-row small{font-size:11px;color:#777487}
+.switch{position:relative;display:inline-block;width:52px;height:30px;flex:none}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch-track{position:absolute;inset:0;border-radius:30px;background:#c9c8d1;transition:.2s;cursor:pointer}
+.switch-track:before{content:'';position:absolute;width:22px;height:22px;left:4px;top:4px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002;transition:.2s}
+.switch input:checked+.switch-track{background:#373653}
+.switch input:checked+.switch-track:before{transform:translateX(22px);background:#efc59b}
+.map-preview{display:grid;place-items:center;min-height:150px;border-radius:13px;background:linear-gradient(135deg,#e8e7ef,#f6f5f8);color:#373653;font-size:24px;font-weight:800;margin:14px 0}
+.contact-logo{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 12px;border-radius:18px;background:#f5f3f7;border:1px solid #e8e5ee;font-size:30px}
+.contact-logo img{width:44px;height:44px;object-fit:contain}
+.contact-card{max-width:700px}
+.admin-login-area{margin-top:15px;padding:14px;border:1px solid #e8d6c5;border-radius:13px;background:#fffaf5}
+.admin-login-area h3{margin:0;font-size:14px}
+.admin-login-area .cardhead{margin-bottom:8px}
+body.satit-dark-mode{--bg:#171725;--text:#f3f1f7;--muted:#b7b4c5;background:#171725!important;color:#f3f1f7!important}
+body.satit-dark-mode .wrap{color:#f3f1f7}
+body.satit-dark-mode .card,body.satit-dark-mode .teamcard{background:#242338!important;color:#f3f1f7!important;border-color:#41405a!important}
+body.satit-dark-mode .card h2,body.satit-dark-mode .title,body.satit-dark-mode .teamcard b{color:#f3f1f7!important}
+body.satit-dark-mode .card .muted,body.satit-dark-mode .card .foot,body.satit-dark-mode .setting-row small{color:#b7b4c5!important}
+body.satit-dark-mode .field input,body.satit-dark-mode .field select,body.satit-dark-mode .field textarea,body.satit-dark-mode .control{background:#1c1b2c!important;color:#f3f1f7!important;border-color:#56546e!important}
+body.satit-dark-mode .match{background:#242338;color:#f3f1f7;border-color:#41405a}
+body.satit-dark-mode .match .club,body.satit-dark-mode .match .score{color:#f3f1f7}
+body.satit-dark-mode .drawer{background:#242338!important;color:#f3f1f7!important}
+body.satit-dark-mode .navitem{color:#f3f1f7!important}
+body.satit-dark-mode .setting-row{border-color:#41405a}
+body.satit-dark-mode .map-preview{background:#29283f;color:#f3f1f7}
+@media(max-width:520px){
+ .fixture-row{grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);gap:3px}
+ .fixture-club .teamlink-name{font-size:10px;gap:4px}
+ .fixture-club img{width:25px!important;height:25px!important}
+ .fixture-time{font-size:13px}
+ .fixture-centre .score{font-size:15px!important}
+ .match-status-select{max-width:145px!important}
+}
+</style>
+
+
+<script id="satit-youth-cup-final-refinement-v4">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const escx=v=>typeof esc==='function'?esc(v):String(v??'');
+ const logo=(file,alt)=>`<img class="navico" src="images/${file}" alt="${alt}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'">`;
+ const navItem=(id,file,label,emoji)=>`<button class="navitem" type="button" onclick="go('${id}')">${logo(file,label)}<span class="nav-fallback">${emoji}</span><span>${label}</span></button>`;
+
+ // Compact menu: settings are expanded inline, not a separate destination.
+ $('settings')?.remove();
+ const venueTitle=$('venue')?.querySelector('.title');if(venueTitle)venueTitle.textContent='📍 ระบบนำทางมายังสนามแข่งขัน';
+ const scheduleSub=$('schedule')?.querySelector('.sub');if(scheduleSub)scheduleSub.textContent='แมตช์เดย์ 1 · วันเสาร์ที่ 19 ธันวาคม 2569 และแมตช์เดย์ 2 · วันอาทิตย์ที่ 20 ธันวาคม 2569';
+ window.paintDrawer=function(){
+  const host=$('drawerNav');if(!host)return;
+  host.innerHTML=`
+   ${navItem('schedule','Pro.webp','▦ โปรแกรมและผลการแข่งขัน','▦')}
+   ${navItem('standings','table.webp','🏆 ตารางคะแนนรอบแบ่งกลุ่ม','🏆')}
+   ${navItem('teams','team.webp','♟️ ทีมที่เข้าร่วมการแข่งขัน','♟️')}
+   ${navItem('honors','flag.webp','⚜️ เกียรติยศทีมและรางวัล','⚜️')}
+   <section class="drawer-settings">
+    <button class="navitem drawer-settings-trigger" type="button" aria-expanded="false" onclick="toggleDrawerSettings(this)">
+     ${logo('settings.webp','การตั้งค่าการใช้งาน')}<span class="nav-fallback">⚙️</span><span>⚙️ การตั้งค่าการใช้งาน</span><span class="drawer-chevron">⌄</span>
+    </button>
+    <div class="drawer-settings-panel" hidden>
+     <div class="drawer-setting-row"><div><b>ธีมปัจจุบัน</b><small id="themeStatus">ปกติ</small></div><label class="switch"><input id="themeToggle" type="checkbox" onchange="setPlatformTheme(this.checked)"><span class="switch-track"></span></label></div>
+     <div class="drawer-setting-row"><div><b>การแจ้งเตือน</b><small>เปิด / ปิดการแจ้งเตือนภายในแอป</small></div><label class="switch"><input id="notifyToggle" type="checkbox" onchange="setPlatformSetting('notifications',this.checked)"><span class="switch-track"></span></label></div>
+     <div class="drawer-setting-row"><div><b>เสียงแจ้งเตือน</b><small>เปิด / ปิดเสียงแจ้งเตือน</small></div><label class="switch"><input id="soundToggle" type="checkbox" onchange="setPlatformSetting('sound',this.checked)"><span class="switch-track"></span></label></div>
+    </div>
+   </section>
+   ${navItem('venue','pgs.webp','📍 ระบบนำทางมายังสนามแข่งขัน','📍')}
+   ${navItem('message','Ib.webp','✉️ ติดต่อผู้จัดการสนาม','✉️')}
+   ${navItem('inbox','Ib.webp','📩 กล่องข้อความผู้ดูแลระบบ','📩')}
+   ${navItem('home','Home.webp','หน้าแรก','⌂')}`;
+  renderPlatformSettings();
+ };
+ window.toggleDrawerSettings=function(button){
+  const panel=button?.nextElementSibling;if(!panel)return;
+  const open=panel.hidden;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+  button.querySelector('.drawer-chevron').textContent=open?'⌃':'⌄';
+ };
+ // Redirect any legacy Settings-page navigation to the inline submenu.
+ window.go=function(id){
+  if(id==='settings'){
+   const drawer=$('drawerbg');if(drawer&&!drawer.classList.contains('open'))drawer.classList.add('open');
+   const trigger=document.querySelector('.drawer-settings-trigger');
+   if(trigger){const panel=trigger.nextElementSibling;if(panel?.hidden)toggleDrawerSettings(trigger);}
+   renderPlatformSettings();return;
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.go===id));
+  $('drawerbg')?.classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='teams'&&typeof renderTeams==='function')renderTeams();
+  if(id==='standings'&&typeof renderStandingsPage==='function')renderStandingsPage();
+  if(id==='schedule'&&typeof renderPhase==='function')renderPhase();
+  if(id==='inbox'&&typeof renderInbox==='function')renderInbox();
+ };
+
+ // Put Admin Mode controls inside the Admin Inbox page; no separate drawer shortcut.
+ function relocateAdminWorkspace(){
+  const inbox=$('inbox'),box=$('adminWorkspaceLinks');
+  if(!inbox||!box)return;
+  box.classList.remove('adminonly');
+  box.querySelector('.cardhead h2')?.replaceChildren(document.createTextNode('⚙ Admin Mode / จัดการระบบ'));
+  const desc=box.querySelector('.foot');
+  if(desc)desc.textContent='เข้าสู่ระบบผู้ดูแลและจัดการข้อมูลการแข่งขันจากพื้นที่นี้';
+  const tags=box.querySelector('.taglist');
+  if(tags){
+   tags.style.display=window.isAdmin?'flex':'none';
+   tags.innerHTML=`<button class="tagchip" onclick="go('schedule')">▦ โปรแกรม / สกอร์</button>
+    <button class="tagchip" onclick="go('teams')">♟️ ทีม / รายชื่อ</button>
+    <button class="tagchip" onclick="go('honors')">⚜️ เกียรติยศ</button>`;
+  }
+  let login=$('adminWorkspaceLogin');
+  if(!login){
+   login=document.createElement('div');login.id='adminWorkspaceLogin';login.className='admin-login-area';
+   box.appendChild(login);
+  }
+  login.innerHTML=window.isAdmin
+   ?`<div class="cardhead"><h3>🔓 Admin Mode · เข้าสู่ระบบแล้ว</h3><span class="pill">AUTHORIZED</span></div><p class="foot">บัญชีผู้ดูแลกำลังใช้งานอยู่</p><button class="btn" onclick="logout()">ออกจากระบบ</button>`
+   :`<div class="cardhead"><h3>🔐 เข้าสู่ระบบผู้ดูแล</h3><span class="pill">ADMIN MODE</span></div><p class="foot">เข้าสู่ระบบด้วยบัญชี Supabase Auth ที่ได้รับสิทธิ์ผู้ดูแลเท่านั้น</p><button class="btn primary" onclick="adminAction()">Log IN · เข้าสู่ระบบ Admin</button>`;
+  inbox.insertBefore(box,inbox.firstChild);
+  const drawerAction=$('adminDrawerAction');if(drawerAction)drawerAction.remove();
+ }
+
+ // Restore the compact standings card on the homepage after older patches removed it.
+ function restoreHomeStandings(){
+  const home=$('home'),grid=home?.querySelector('.grid');if(!grid)return;
+  let card=$('miniStandings')?.closest('section.card');
+  if(!card){
+   card=document.createElement('section');card.className='card s12';card.innerHTML='<div id="miniStandings"></div>';
+   const scheduleCard=grid.querySelector('#homeMatches')?.closest('section.card');
+   if(scheduleCard)scheduleCard.insertAdjacentElement('afterend',card);else grid.prepend(card);
+  }
+  card.classList.add('home-mini-standings');
+  const host=$('miniStandings');
+  if(host){
+   host.innerHTML=`<div class="cardhead"><div><h2>🏆 ตารางคะแนนการแข่งขัน</h2><span class="pill">LIVE STANDINGS</span></div><button class="btn sm" onclick="go('standings')">ดู →</button></div>${typeof groupTable==='function'?groupTable('A',true)+groupTable('B',true):'<div class="empty">กำลังโหลดตารางคะแนน</div>'}`;
+  }
+  // Keep the table immediately after fixtures and before the remaining homepage modules.
+  const scheduleCard=grid.querySelector('#homeMatches')?.closest('section.card');
+  if(scheduleCard&&card.previousElementSibling!==scheduleCard)scheduleCard.insertAdjacentElement('afterend',card);
+ }
+
+ // There must be one Assist ranking card only. Keep the event-driven ranking panel.
+ function deduplicateAssistCards(){
+  document.querySelectorAll('#home .card').forEach(c=>{
+   if(c.id==='homeAssistSingle')return;
+   if(/ดาวแอสซิสต์|อันดับแอสซิสต์/.test(c.innerText||''))c.remove();
+  });
+  let card=$('homeAssistSingle');
+  if(!card){
+   card=document.createElement('section');card.id='homeAssistSingle';card.className='card s6';
+   card.innerHTML='<div class="cardhead"><h2>🎯 ดาวแอสซิสต์</h2><span class="pill">TOP ASSISTS</span></div><div id="homeAssistSingleRows"></div>';
+   const scorer=$('homeTopScorers')?.closest('.card');
+   if(scorer)scorer.insertAdjacentElement('afterend',card);
+   else $('home')?.querySelector('.grid')?.appendChild(card);
+  }
+  const totals=new Map();
+  Object.entries(state.matchEvents||{}).forEach(([idx,events])=>{
+   const m=typeof schedule==='function'?schedule()[Number(idx)]:null;if(!m)return;
+   (events||[]).filter(e=>e.type==='assist'&&String(e.name||'').trim()).forEach(e=>{
+    const tid=(e.team===m.b||e.team==='away')?m.b:m.a;
+    const key=String(e.name).trim().toLocaleLowerCase('th-TH')+'|'+tid;
+    const x=totals.get(key)||{name:String(e.name).trim(),team:tid,count:0};x.count++;totals.set(key,x);
+   });
+  });
+  const rows=[...totals.values()].sort((a,b)=>b.count-a.count).slice(0,7);
+  const host=$('homeAssistSingleRows');
+  if(host)host.innerHTML=rows.length?rows.map((x,i)=>`<div class="rankrow"><span class="ranknum">${i+1}</span><span style="flex:1">${escx(x.name)} <small class="muted">· ${escx(getTeam(x.team)?.name||'')}</small></span><strong>${x.count} AST</strong></div>`).join(''):'<div class="empty">รอการบันทึกแอสซิสต์จากเหตุการณ์การแข่งขัน</div>';
+ }
+
+ // Current tournament matchday information and match status overview.
+ function ensureScheduleHeader(){
+  const page=$('schedule'),sub=page?.querySelector('.sub');if(!page||!sub)return;
+  let panel=$('scheduleMatchdayInfo');
+  if(!panel){
+   panel=document.createElement('section');panel.id='scheduleMatchdayInfo';panel.className='card schedule-matchday-info';
+   sub.insertAdjacentElement('afterend',panel);
+  }
+  const day=state.homeDisplayDay||'2026-12-19',day1=day==='2026-12-19';
+  panel.innerHTML=`<div class="schedule-brandline"><img src="images/Logo1.png" alt="โลโก้ลีก"><div><b>แมตช์เดย์ ${day1?'1':'2'} · ${day1?'19':'20'} ธ.ค. 2569</b><small>รอบแบ่งกลุ่ม (GROUP STAGE) · สายละ 4 ทีม · โปรแกรมทั้งหมด 12 คู่</small></div><div class="schedule-actions"><button class="btn sm" onclick="renderPhase()">↻ รีเฟรช</button><button class="btn sm" onclick="go('home')">ดูหน้าแรก →</button></div></div>
+   <div class="schedule-meta-grid"><div><b>▣ วันที่แข่งขัน</b><span>${day1?'วันเสาร์ที่ 19 ธันวาคม 2569':'วันอาทิตย์ที่ 20 ธันวาคม 2569'}</span></div><div><b>♟ ผู้ตัดสิน</b><span>ทีมผู้ตัดสินคณะศึกษาศาสตร์ มช.</span></div><div><b>⌖ สนาม</b><span>สนามสาธิต มช.</span></div></div>`;
+ }
+ const oldPhase=window.renderPhase;
+ if(typeof oldPhase==='function'&&!oldPhase.__satitV4){
+  const wrapped=function(){oldPhase();ensureScheduleHeader();};
+  wrapped.__satitV4=true;window.renderPhase=wrapped;
+ }
+ const oldHomeSchedule=window.renderHomeSchedule;
+ if(typeof oldHomeSchedule==='function'&&!oldHomeSchedule.__satitV4){
+  const wrapped=function(){oldHomeSchedule();const referee=document.querySelector('#homeMatches .matchday-meta .meta-cell:nth-child(2) .meta-value');if(referee)referee.textContent='ทีมผู้ตัดสินคณะศึกษาศาสตร์ มช.';};
+  wrapped.__satitV4=true;window.renderHomeSchedule=wrapped;
+ }
+
+ // Make every group-stage team name/logo clickable, including the homepage mini-table.
+ function linkifyStandingsTeams(root=document){
+  root.querySelectorAll('.group-table').forEach((table,tableIndex)=>{
+   const group=tableIndex%2===0?'A':'B';
+   const rows=typeof rawStandings==='function'?rawStandings(group):[];
+   table.querySelectorAll('tbody tr').forEach((tr,i)=>{
+    const id=rows[i]?.id,cell=tr.querySelector('.gt-team');if(!id||!cell)return;
+    cell.style.cursor='pointer';cell.setAttribute('role','link');cell.setAttribute('tabindex','0');
+    cell.onclick=()=>openTeamPublic(id);
+    cell.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTeamPublic(id)}};
+   });
+  });
+ }
+ // Admins also see the animated live label beside the status selector.
+ const baseMatchMarkup=window.matchMarkup;
+ if(typeof baseMatchMarkup==='function'&&!baseMatchMarkup.__satitV4){
+  const wrapped=function(m,compact){
+   let html=baseMatchMarkup(m,compact);
+   const st=state.matchStatuses?.[m.i];
+   if(window.isAdmin&&(st==='Live'||st==='Live2')){
+    const label=st==='Live'?'◉ Live!':'◉ Live! (ครึ่งหลัง)';
+    html=html.replace('<span class="match-status-wrap">','<span class="match-status-wrap"><span class="match-status-label is-live">'+label+'</span>');
+   }
+   return html;
+  };wrapped.__satitV4=true;window.matchMarkup=wrapped;
+ }
+ // Restore menu and home modules after every legacy render pass.
+ const oldRender=window.render;
+ window.render=function(){
+  if(typeof oldRender==='function')oldRender();
+  try{
+   paintDrawer();
+   relocateAdminWorkspace();
+   restoreHomeStandings();
+   deduplicateAssistCards();
+   ensureScheduleHeader();
+   linkifyStandingsTeams($('home')||document);
+   linkifyStandingsTeams($('standings')||document);
+   linkifyStandingsTeams($('schedule')||document);
+  }catch(e){console.warn('SATIT final layout pass',e)}
+ };
+ // Initial pass after all older scripts have completed.
+ try{
+  paintDrawer();relocateAdminWorkspace();restoreHomeStandings();deduplicateAssistCards();ensureScheduleHeader();
+  if(typeof renderHomeStandings==='function')renderHomeStandings();
+  restoreHomeStandings();
+  if(typeof renderPhase==='function')renderPhase();
+  ensureScheduleHeader();
+  linkifyStandingsTeams($('home')||document);linkifyStandingsTeams($('standings')||document);linkifyStandingsTeams($('schedule')||document);
+ }catch(e){console.warn('SATIT final initialization',e)}
+})();
+</script>
+<style id="satit-youth-cup-final-refinement-style">
+/* Final menu and layout refinements */
+#home section.card:has(#miniStandings){display:block!important;visibility:visible!important;}
+#home section.card.home-mini-standings{display:block!important;visibility:visible!important;}
+.drawer-settings{border-bottom:1px solid #eceaf0;margin:2px 0 7px;padding-bottom:6px}
+.drawer-settings-trigger{width:100%}
+.drawer-chevron{margin-left:auto;color:#8d8a9d;font-size:18px}
+.drawer-settings-panel{margin:0 8px 8px 42px;padding:4px 10px;border-left:2px solid #e7d9cd;background:#faf9fb;border-radius:0 10px 10px 0}
+.drawer-settings-panel[hidden]{display:none!important}
+.drawer-setting-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #e9e7ee}
+.drawer-setting-row:last-child{border-bottom:0}
+.drawer-setting-row>div{display:grid;gap:2px;min-width:0}
+.drawer-setting-row b{font-size:11px;color:#343249}
+.drawer-setting-row small{font-size:10px;color:#777487;line-height:1.4}
+.drawer-settings-panel .switch{width:43px;height:25px}
+.drawer-settings-panel .switch-track:before{width:17px;height:17px;left:4px;top:4px}
+.drawer-settings-panel .switch input:checked+.switch-track:before{transform:translateX(18px)}
+.home-mini-standings{grid-column:span 12!important;background:#fff!important;color:#29283f!important}
+.home-mini-standings .cardhead{align-items:center}
+.home-mini-standings .cardhead>div{display:grid;gap:5px}
+.home-mini-standings .group-label{display:flex;justify-content:space-between;align-items:center;margin:12px 0 5px;color:#373653}
+.home-mini-standings .group-label span{font-size:10px;color:#777487}
+.home-mini-standings .tablewrap{margin-bottom:8px;overflow-x:auto}
+.home-mini-standings .group-table{min-width:0;width:100%;font-size:11px}
+.home-mini-standings .group-table th,.home-mini-standings .group-table td{padding:8px 7px}
+.home-mini-standings .gt-team{display:flex;align-items:center;gap:7px;white-space:normal;text-align:left;min-width:0}
+.home-mini-standings .gt-team img{width:25px;height:25px;object-fit:contain;flex:none}
+.home-mini-standings .gt-team span{font-size:11px;font-weight:650}
+.schedule-matchday-info{margin:12px 0 14px!important}
+.schedule-brandline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.schedule-brandline>img{width:40px;height:40px;object-fit:contain}
+.schedule-brandline>div:nth-child(2){display:grid;gap:3px;flex:1;min-width:180px}
+.schedule-brandline small{font-size:11px;color:#777487}
+.schedule-actions{display:flex;gap:6px;flex-wrap:wrap}
+.schedule-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.schedule-meta-grid>div{display:grid;gap:4px;background:#f7f6f9;border:1px solid #e9e7ee;border-radius:10px;padding:10px}
+.schedule-meta-grid b{font-size:10px;color:#777487}
+.schedule-meta-grid span{font-size:12px;font-weight:700;color:#343249}
+body.satit-dark-mode .drawer-settings-panel{background:#29283f;border-color:#55536c}
+body.satit-dark-mode .drawer-setting-row b,body.satit-dark-mode .schedule-meta-grid span{color:#f3f1f7}
+body.satit-dark-mode .drawer-setting-row small,body.satit-dark-mode .schedule-brandline small{color:#b7b4c5}
+body.satit-dark-mode .schedule-meta-grid>div{background:#29283f;border-color:#4b4963}
+@media(max-width:560px){
+ .home-mini-standings .group-table th,.home-mini-standings .group-table td{padding:7px 4px;font-size:10px}
+ .home-mini-standings .gt-team img{width:21px;height:21px}
+ .home-mini-standings .gt-team span{font-size:10px}
+ .schedule-meta-grid{grid-template-columns:1fr}
+ .schedule-brandline>img{width:34px;height:34px}
+ .schedule-actions{width:100%}
+}
 </style>
 
 </body>
