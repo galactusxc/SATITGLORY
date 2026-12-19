@@ -401,7 +401,15 @@ a:hover{color:#4e3764}
 <header class="top"><button class="iconbtn" onclick="toggleDrawer()" aria-label="เปิดเมนู">☰</button><div class="brand brandmark"><img src="images/Logo3.png" alt="โลโก้หลักลีก"><img src="images/Logo4.png" alt="โลโก้รองลีก"></div><button class="iconbtn notifybtn" onclick="openNotifications()" aria-label="การแจ้งเตือน">♧<span id="notifyCount" class="notifycount">0</span></button><button class="iconbtn" onclick="adminAction()" aria-label="ผู้ดูแล">⚙</button></header>
 <div class="wrap"><div class="adminbar">⚙ ADMIN MODE <span class="foot">แก้ไขข้อมูลทัวร์นาเมนต์</span><button class="btn sm" onclick="logout()">ออกจากระบบ</button></div>
 <main id="home" class="page active"><section class="hero"><div class="herohead"><div><div class="eyebrow">8 TEAMS · SATIT CMU YOUTH CUP</div><div class="hero-logos"><img src="images/Logo1.png" alt="โลโก้หลักลีก"><img src="images/Logo2.png" alt="โลโก้รองลีก"><h1>SATIT CMU YOUTH CUP 2026</h1></div><div class="muted">Powered by WICTORz</div></div><div class="live" id="liveFlag"><i></i>◉MATCH DAY LIVE!</div></div><div class="count" id="countdown">0 วัน 00:00:00</div><div class="muted" id="nextLabel">นับถอยหลังถึงวันแข่งขัน</div></section>
-<div class="grid"><section class="card s8"><div class="cardhead match-section-head"><h2>▦ โปรแกรมและผลการแข่งขัน</h2><div class="match-head-actions"><img src="images/Logo1.png" alt="โลโก้ลีก"><button class="btn sm" onclick="location.reload()">↻ รีเฟรช</button><button class="btn sm" onclick="go('schedule')">ดูทั้งหมด →</button></div></div><div id="homeMatches"></div><div class="adminonly" style="margin-top:12px;border-top:1px solid #ffffff20;padding-top:12px"><label style="display:flex;gap:8px;align-items:flex-start"><input id="announceMatchResults" type="checkbox" onchange="toggleMatchAnnouncement(this.checked)"><span>ประกาศแจ้งเตือนว่าอัปเดตผลการแข่งขันและสกอร์แมตช์ 1–11 สิ้นสุดแล้ว</span></label><p class="foot">เมื่อเลือกแล้ว ผู้ใช้ทุกคนจะเห็นประกาศในกระดิ่งแจ้งเตือน และสามารถกดอ่านเพื่อลบออกจากรายการของตนเองได้</p></div></section><section class="card s4"><div class="cardhead"><h2>🏆 ตารางคะแนน</h2><button class="btn sm" onclick="go('standings')">ดู →</button></div><div id="miniStandings"></div></section><section class="card s6"><div class="cardhead"><h2>📸 Mengbo MENU</h2><span class="pill">ประกาศ / ภาพถ่าย</span></div><div id="menuAnnouncement" class="foot" style="white-space:pre-wrap"></div><div class="adminonly"><div class="field"><label>ประกาศ (แก้ไขได้)</label><textarea id="menuAnnouncementInput"></textarea></div><button class="btn primary sm" onclick="saveMenuAnnouncement()">บันทึกประกาศ</button><button class="btn sm" onclick="clearMenuAnnouncement()">ลบ</button><div class="field"><label>เลือกประกาศแจ้งเตือนภาพถ่าย (เลือกได้ครั้งละ 1 รายการ)</label><div class="photo-notice-options"><label><input type="checkbox" id="photoNoticeUploaded" onchange="setPhotoNotice('uploaded',this.checked)"> ประกาศแจ้งเตือนว่าอัปโหลดภาพถ่ายลงเพจแล้ว</label><label><input type="checkbox" id="photoNoticeNone" onchange="setPhotoNotice('none',this.checked)"> อุ๊บ! ไม่มีช่างภาพสำหรับสัปดาห์นี้ จึงไม่มีภาพถ่ายให้นาจา</label><label><input type="checkbox" id="photoNoticeSundayMonday" onchange="setPhotoNotice('sundayMonday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในวันอาทิตย์หรือจันทร์นี้</label><label><input type="checkbox" id="photoNoticeMonday" onchange="setPhotoNotice('monday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในวันจันทร์นี้</label><label><input type="checkbox" id="photoNoticeTuesday" onchange="setPhotoNotice('tuesday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในอังคารนี้</label></div></div></div><div class="field"><label>สถานะภาพถ่าย</label><div id="photoStateText" class="pill">ไม่มีช่างภาพและภาพถ่ายจัดเตรียมไว้ในสัปดาห์นี้</div></div><p class="foot">Facebook: ติดตามข่าวสาร รูปภาพ เพจการแข่งขันที่ <a href="https://www.facebook.com/profile.php?id=100090974629841" target="_blank" rel="noopener">เพจการแข่งขัน ↗</a></p></section><section class="card s6"><div class="cardhead"><h2>🥤 สั่งเครื่องดื่มและอุปกรณ์วันแข่งขัน</h2><span class="pill">สูงสุด 8 ชนิด / ครั้ง</span></div><div class="field"><label>ชื่อผู้สั่ง</label><input id="drinkName" class="control" placeholder="ชื่อผู้สั่ง"></div><div class="field"><label>ทีมสังกัด</label><select id="drinkTeam" class="control"></select></div><div class="drinkpicker"><div class="field"><label for="drinkPicker">เลือกเมนูเครื่องดื่ม</label><select id="drinkPicker" class="control"></select></div><div class="field"><label for="drinkQty">จำนวน</label><input id="drinkQty" class="control" type="number" min="1" max="99" value="1" inputmode="numeric"></div><button class="btn primary" onclick="addDrinkItem()">＋ เพิ่มเมนู</button></div><div id="drinkOptions" class="drinkpicked" aria-live="polite"></div><div class="actions"><b id="drinkTotal">0/8 ชนิด · รวม ฿0</b><button class="btn primary" onclick="submitDrinks()">ยืนยันสั่ง</button><button class="btn" onclick="resetDrinks()">ยกเลิก</button></div></section><section class="card s6"><div class="cardhead"><h2>🏅 อันดับผู้เล่นยอดเยี่ยม</h2><span class="pill">7 รายชื่อ</span></div><div id="homeBestPlayers"></div><div class="adminonly sectiongap"><div class="field"><label>ชื่อผู้เล่น</label><input id="bestName" class="control"></div><div class="field"><label>ทีม</label><select id="bestTeam" class="control"></select></div><div class="field"><label>Rating</label><input id="bestRating" class="control" type="number" step="0.1"></div><div class="field"><label>ตำแหน่ง</label><input id="bestPosition" class="control"></div><button class="btn primary sm" onclick="saveBestPlayer()">บันทึกผู้เล่นยอดเยี่ยม</button></div></section>
+<div class="grid"><section class="card s8"><div class="cardhead match-section-head"><h2>▦ โปรแกรมและผลการแข่งขัน</h2><div class="match-head-actions"><img src="images/Logo1.png" alt="โลโก้ลีก"><button class="btn sm" onclick="location.reload()">↻ รีเฟรช</button><button class="btn sm" onclick="go('schedule')">ดูทั้งหมด →</button></div></div><div id="homeMatches"></div><div class="adminonly" style="margin-top:12px;border-top:1px solid #ffffff20;padding-top:12px"><label style="display:flex;gap:8px;align-items:flex-start"><input id="announceMatchResults" type="checkbox" onchange="toggleMatchAnnouncement(this.checked)"><span>ประกาศแจ้งเตือนว่าอัปเดตผลการแข่งขันและสกอร์แมตช์ 1–11 สิ้นสุดแล้ว</span></label><p class="foot">เมื่อเลือกแล้ว ผู้ใช้ทุกคนจะเห็นประกาศในกระดิ่งแจ้งเตือน และสามารถกดอ่านเพื่อลบออกจากรายการของตนเองได้</p></div></section><section class="card s4"><div class="cardhead"><h2>🏆 ตารางคะแนน</h2><button class="btn sm" onclick="go('standings')">ดู →</button></div><div id="miniStandings"></div></section><section class="card s6"><div class="cardhead"><h2>📸 Mengbo MENU</h2><span class="pill">ประกาศ / ภาพถ่าย</span></div><div id="menuAnnouncement" class="foot" style="white-space:pre-wrap"></div><div class="adminonly"><div class="field"><label>ประกาศ (แก้ไขได้)</label><div class="announcement-toolbar" role="toolbar" aria-label="เครื่องมือจัดรูปแบบประกาศ">
+ <button type="button" class="btn sm" onmousedown="event.preventDefault()" onclick="formatMenuAnnouncement('bold')" title="ตัวหนา"><b>B</b></button>
+ <button type="button" class="btn sm" onmousedown="event.preventDefault()" onclick="formatMenuAnnouncement('italic')" title="ตัวเอียง"><i>I</i></button>
+ <button type="button" class="btn sm" onmousedown="event.preventDefault()" onclick="formatMenuAnnouncement('underline')" title="ขีดเส้นใต้"><u>U</u></button>
+ <select class="control announcement-size" aria-label="ขนาดตัวอักษร" onchange="formatMenuAnnouncement('size',this.value)"><option value="">ขนาดอักษร</option><option value="2">เล็ก</option><option value="3">ปกติ</option><option value="4">ใหญ่</option><option value="5">ใหญ่มาก</option><option value="6">หัวข้อ</option></select>
+ <label class="announcement-color">สี <input type="color" value="#373653" aria-label="สีตัวอักษร" onchange="formatMenuAnnouncement('color',this.value)"></label>
+ <button type="button" class="btn sm" onmousedown="event.preventDefault()" onclick="formatMenuAnnouncement('removeFormat')">ล้างรูปแบบ</button>
+</div>
+<div id="menuAnnouncementInput" class="control announcement-editor" contenteditable="true" role="textbox" aria-label="ข้อความประกาศ" aria-multiline="true" data-placeholder="พิมพ์ข้อความประกาศที่ต้องการให้ผู้เข้าร่วมการแข่งขันเห็น"></div></div><button class="btn primary sm" onclick="saveMenuAnnouncement()">บันทึกประกาศ</button><button class="btn sm" onclick="clearMenuAnnouncement()">ลบ</button><div class="field"><label>เลือกประกาศแจ้งเตือนภาพถ่าย (เลือกได้ครั้งละ 1 รายการ)</label><div class="photo-notice-options"><label><input type="checkbox" id="photoNoticeUploaded" onchange="setPhotoNotice('uploaded',this.checked)"> ประกาศแจ้งเตือนว่าอัปโหลดภาพถ่ายลงเพจแล้ว</label><label><input type="checkbox" id="photoNoticeNone" onchange="setPhotoNotice('none',this.checked)"> อุ๊บ! ไม่มีช่างภาพสำหรับสัปดาห์นี้ จึงไม่มีภาพถ่ายให้นาจา</label><label><input type="checkbox" id="photoNoticeSundayMonday" onchange="setPhotoNotice('sundayMonday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในวันอาทิตย์หรือจันทร์นี้</label><label><input type="checkbox" id="photoNoticeMonday" onchange="setPhotoNotice('monday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในวันจันทร์นี้</label><label><input type="checkbox" id="photoNoticeTuesday" onchange="setPhotoNotice('tuesday',this.checked)"> กำลังลงภาพถ่าย... คาดว่าจะเสร็จในอังคารนี้</label></div></div></div><div class="field"><label>สถานะภาพถ่าย</label><div id="photoStateText" class="pill">ไม่มีช่างภาพและภาพถ่ายจัดเตรียมไว้ในสัปดาห์นี้</div></div><p class="foot">Facebook: ติดตามข่าวสาร รูปภาพ เพจการแข่งขันที่ <a href="https://www.facebook.com/profile.php?id=100090974629841" target="_blank" rel="noopener">เพจการแข่งขัน ↗</a></p></section><section class="card s6"><div class="cardhead"><h2>🥤 สั่งเครื่องดื่มและอุปกรณ์วันแข่งขัน</h2><span class="pill">สูงสุด 8 ชนิด / ครั้ง</span></div><div class="field"><label>ชื่อผู้สั่ง</label><input id="drinkName" class="control" placeholder="ชื่อผู้สั่ง"></div><div class="field"><label>ทีมสังกัด</label><select id="drinkTeam" class="control"></select></div><div class="drinkpicker"><div class="field"><label for="drinkPicker">เลือกเมนูเครื่องดื่ม</label><select id="drinkPicker" class="control"></select></div><div class="field"><label for="drinkQty">จำนวน</label><input id="drinkQty" class="control" type="number" min="1" max="99" value="1" inputmode="numeric"></div><button class="btn primary" onclick="addDrinkItem()">＋ เพิ่มเมนู</button></div><div id="drinkOptions" class="drinkpicked" aria-live="polite"></div><div class="actions"><b id="drinkTotal">0/8 ชนิด · รวม ฿0</b><button class="btn primary" onclick="submitDrinks()">ยืนยันสั่ง</button><button class="btn" onclick="resetDrinks()">ยกเลิก</button></div></section><section class="card s6"><div class="cardhead"><h2>🏅 อันดับผู้เล่นยอดเยี่ยม</h2><span class="pill">7 รายชื่อ</span></div><div id="homeBestPlayers"></div><div class="adminonly sectiongap"><div class="field"><label>ชื่อผู้เล่น</label><input id="bestName" class="control"></div><div class="field"><label>ทีม</label><select id="bestTeam" class="control"></select></div><div class="field"><label>Rating</label><input id="bestRating" class="control" type="number" step="0.1"></div><div class="field"><label>ตำแหน่ง</label><input id="bestPosition" class="control"></div><button class="btn primary sm" onclick="saveBestPlayer()">บันทึกผู้เล่นยอดเยี่ยม</button></div></section>
 <section class="card s6"><div class="cardhead"><h2>⚽ อันดับดาวซัลโว</h2><span class="pill">7 รายชื่อ</span></div><div id="homeTopScorers"></div><div class="adminonly sectiongap"><div class="field"><label>ชื่อผู้เล่น</label><input id="manualScorerName" class="control" placeholder="ชื่อผู้เล่น"></div><div class="field"><label>จำนวนประตู</label><input id="manualScorerGoals" class="control" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div><button class="btn primary sm" onclick="saveManualScorer()">บันทึกดาวซัลโว</button><p class="foot">เพิ่มได้สูงสุด 7 รายชื่อ · ชื่อซ้ำจะอัปเดตจำนวนประตูของคนเดิม</p></div></section>
 
 <section class="card s6 tactic-card" role="button" tabindex="0" aria-label="เปิดกระดานแทคติค" onclick="openTacticBoard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTacticBoard()}"><div class="cardhead"><h2>📋 กระดานแทคติค</h2><span class="pill">เปิดกระดาน →</span></div><svg class="tactic-preview" viewBox="0 0 520 250" aria-hidden="true"><rect width="520" height="250" rx="12" fill="#2d8a3e"/><rect x="10" y="10" width="500" height="230" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><path d="M260 10V240" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="260" cy="125" r="40" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><rect x="10" y="65" width="70" height="120" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><rect x="440" y="65" width="70" height="120" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"/><circle cx="150" cy="70" r="13" fill="#e53935" stroke="#fff" stroke-width="2.5"/><circle cx="170" cy="130" r="13" fill="#e53935" stroke="#fff" stroke-width="2.5"/><circle cx="150" cy="185" r="13" fill="#e53935" stroke="#fff" stroke-width="2.5"/><path d="M340 58l24 24M364 58l-24 24M360 113l24 24M384 113l-24 24M340 168l24 24M364 168l-24 24" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="236" y="30" width="24" height="24" rx="3" fill="#1e66f5" stroke="#fff" stroke-width="2.5"/><rect x="270" y="196" width="24" height="24" rx="3" fill="#1e66f5" stroke="#fff" stroke-width="2.5"/><image href="images/ballja.png" x="244" y="108" width="34" height="34"/><path d="M165 128C215 120 235 118 244 123" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/></svg><p class="foot">กระดานฟุตบอลจำลอง วางตำแหน่งผู้เล่น ลากเลื่อนอิสระ และขีดเขียนแผนการเล่น</p></section>
@@ -589,7 +597,7 @@ const TACTIC_FIELDS=[
 ['โซนขึ้นเกม','เน้นเกมริมเส้น','เน้นแดนหลัง','เน้นเกมกลาง ที่ 50%'],
 ['การยิงไกล','เน้นยิงไกล','ไม่ยิงไกล','ยิงไกลได้บ้าง ที่ 50%']
 ];
-let activeTeamId=sessionStorage.getItem('crucible3-team-id')||'';let viewedTeamId='';let teamEditorOpen=false;
+let activeTeamId='';try{activeTeamId=sessionStorage.getItem('crucible3-team-id')||''}catch(e){}let viewedTeamId='';let teamEditorOpen=false;
 function initExtendedState(){state.matchTitles=state.matchTitles||{};state.matchEvents=state.matchEvents||{};state.liveMatches=state.liveMatches||{};state.teamSpaces=state.teamSpaces||{};state.teamNotes=state.teamNotes||{};state.attendance=state.attendance||{};state.teamAdminNotes=state.teamAdminNotes||{};state.teamSpacesVersion=2;state.teamStyles=state.teamStyles||{};state.boardPlans=state.boardPlans||{};state.cornerPlans=state.cornerPlans||{};state.defensePlans=state.defensePlans||{};}
 initExtendedState();
 function teamSpace(id){if(!state.teamSpaces[id]){state.teamSpaces[id]={lineup:Array.from({length:18},(_,i)=>({name:'',position:'',number:'',duplicate:false})),manager:'',kitFormation:'',tactics:Array(TACTIC_FIELDS.length).fill(50),players:Array.from({length:6},(_,i)=>({name:'',number:'',x:[50,25,75,35,65,50][i],y:[25,30,30,48,48,65][i]})),boardNote:'',teamStyle:'',kitColor:'none',kitIntensity:50,cornerTactics:[50,50,50,50],defenseTactics:Array(8).fill(50)};state.teamSpaces[id].lineup[0].position='GK'}let sp=state.teamSpaces[id];sp.tactics=Array.isArray(sp.tactics)?sp.tactics:Array(TACTIC_FIELDS.length).fill(50);while(sp.tactics.length<TACTIC_FIELDS.length)sp.tactics.push(50);sp.teamStyle=sp.teamStyle||'';sp.kitColor=sp.kitColor||'none';sp.kitIntensity=Number.isFinite(Number(sp.kitIntensity))?Number(sp.kitIntensity):50;sp.players=Array.isArray(sp.players)?sp.players:[];return sp}
@@ -656,7 +664,7 @@ function openTeamLogin(id){let t=getTeam(id);openModal(`<h2>${esc(t.name)}</h2><
 function unlockTeam(id){let pass=document.getElementById('teamPass').value;if(pass!==TEAM_CODES[id]){document.getElementById('teamLoginError').textContent='รหัสทีมไม่ถูกต้อง';return}activeTeamId=id;viewedTeamId=id;sessionStorage.setItem('crucible3-team-id',id);closeModal();go('teams');renderTeamPortal();toast('เปิดสิทธิ์แก้ไข '+getTeam(id).name+' แล้ว')}
 function lockTeam(){activeTeamId='';teamEditorOpen=false;sessionStorage.removeItem('crucible3-team-id');renderTeamPortal()}
 function renderTeamPortal(){
-let el=document.getElementById('teamPortal');if(!el)return;let id=viewedTeamId||activeTeamId;if(!id){el.classList.add('hidden');el.innerHTML='';return}
+let el=document.getElementById('teamPortal');if(!el)return;let id='';try{id=viewedTeamId||activeTeamId}catch(e){}if(!id){el.classList.add('hidden');el.innerHTML='';return}
 let t=getTeam(id),sp=teamSpace(id),canEdit=activeTeamId===id,logo=t.logo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2276%22 height=%2276%22%3E%3Crect width=%2276%22 height=%2276%22 rx=%2212%22 fill=%22%23696986%22/%3E%3C/svg%3E';
 let starters=sp.lineup.slice(0,7).map((p,i)=>({...p,idx:i})).filter(p=>(p.name||'').trim());
 let report=`<div class="lineup-report"><img class="teamlogo-large" src="${esc(logo)}" alt="โลโก้ทีม"><h2>${esc(t.name)}</h2><table class="report-table"><thead><tr><th colspan="4" style="text-align:center;color:#34334f;font-weight:800">Official! 7 Line-up</th></tr><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${starters.length?starters.map(p=>`<tr><td>${p.idx+1}</td><td>${esc(p.name)}</td><td>${esc(p.position||'—')}</td><td>${esc(p.number||'—')}</td></tr>`).join(''):`<tr><td colspan="4"><div class="report-empty">ยังไม่ได้บันทึกรายชื่อผู้เล่นตัวจริง</div></td></tr>`}</tbody></table>${sp.manager?`<p style="margin:10px 0 0;font-size:12px"><b>ผู้จัดการทีม:</b> ${esc(sp.manager)}</p>`:''}${sp.coach?`<p style="margin:5px 0 0;font-size:12px"><b>ผู้ฝึกสอน:</b> ${esc(sp.coach)}</p>`:''}${sp.kitFormation?`<p style="margin:5px 0 0;font-size:12px"><b>สีเสื้อ / Formation:</b> ${esc(sp.kitFormation)}</p>`:''}</div>`;
@@ -722,7 +730,7 @@ function renderTeams(){document.getElementById('teamGrid').innerHTML=state.teams
 function openTeamPublic(id){viewedTeamId=id;activeTeamId=id;teamEditorOpen=false;sessionStorage.setItem('crucible3-team-id',id);go('teams');renderTeamPortal()}
 function openTeamLogin(id){openTeamPublic(id)}function unlockTeam(id){openTeamPublic(id)}function lockTeam(){activeTeamId=viewedTeamId;renderTeamPortal()}
 function closeTeamView(){viewedTeamId='';activeTeamId='';sessionStorage.removeItem('crucible3-team-id');teamEditorOpen=false;renderTeamPortal()}
-function renderTeamPortal(){let el=document.getElementById('teamPortal');if(!el)return;let id=viewedTeamId||activeTeamId;if(!id){el.classList.add('hidden');el.innerHTML='';return}let t=getTeam(id),sp=teamSpace(id),stats=teamPlayerStats(id),played=schedule().filter(m=>(m.a===id||m.b===id)&&m.homeScore!==null&&m.awayScore!==null),gf=played.reduce((n,m)=>n+(m.a===id?m.homeScore:m.awayScore),0),ga=played.reduce((n,m)=>n+(m.a===id?m.awayScore:m.homeScore),0),lineup=sp.lineup.slice(0,7),report=`<div class="lineup-report"><img class="teamlogo-large" src="${esc(t.logo||'')}" alt="โลโก้ทีม"><h2>${esc(t.name)}</h2><table class="report-table"><thead><tr><th colspan="4" style="text-align:center">Official! 7 Line-up</th></tr><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${lineup.some(p=>(p.name||'').trim())?lineup.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name||'')}</td><td>${esc(p.position||'—')}</td><td>${esc(p.number||'—')}</td></tr>`).join(''):`<tr><td colspan="4"><div class="report-empty">ยังไม่ได้บันทึกรายชื่อผู้เล่นตัวจริง</div></td></tr>`}</tbody></table></div>`,editor=`<button class="btn primary lineup-edit-toggle" onclick="teamEditorOpen=!teamEditorOpen;renderTeamPortal()">${teamEditorOpen?'ย่อ / ซ่อนแบบฟอร์ม':'แก้ไขรายชื่อทีม'}</button>${teamEditorOpen?`<div class="lineup-editor"><div class="tablewrap"><table class="lineup-table"><thead><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${Array.from({length:7},(_,i)=>lineupRow(sp,i)).join('')}</tbody></table></div><div class="field"><label>ผู้จัดการทีม</label><input class="control" value="${esc(sp.manager||'')}" onchange="updateTeamSpace('${id}','manager',this.value)"></div><div class="actions"><button class="btn primary" onclick="saveTeamSpace('${id}')">บันทึก Line-up</button><button class="btn" onclick="resetLineup('${id}')">รีเซตไลน์อัพ</button></div></div>`:''}`;el.classList.remove('hidden');el.innerHTML=`<div class="cardhead"><h2>♟️ พื้นที่ทีม / สโมสร · ${esc(t.name)}</h2><button class="btn sm" onclick="closeTeamView()">ปิด</button></div><div class="team-profile-stats"><div><b>${gf}</b><small>ประตูได้</small></div><div><b>${ga}</b><small>ประตูเสีย</small></div><div><b>${played.length}</b><small>แข่ง</small></div><div><b>${gf-ga>0?'+':''}${gf-ga}</b><small>ผลต่าง</small></div></div><section class="card sectiongap"><h2>⚽ ดาวซัลโวของทีม</h2>${stats.length?stats.map((p,i)=>`<div class="rankrow"><span class="ranknum">${i+1}</span>${esc(p.name)}<strong>${p.goals} ประตู</strong></div>`).join(''):'<div class="empty">ยังไม่มีข้อมูลผู้ทำประตู</div>'}</section><section class="card sectiongap"><h2>👟 สถิติแอสซิสต์</h2>${stats.filter(p=>p.assists).map(p=>`<div class="rankrow">${esc(p.name)}<strong>${p.assists}</strong></div>`).join('')||'<div class="empty">ยังไม่มีข้อมูลแอสซิสต์</div>'}</section>${report}${editor}<section class="card sectiongap"><h2>📋 รายชื่อนักเตะในทีม</h2>${sp.lineup.filter(p=>(p.name||'').trim()).map((p,i)=>`<div class="rankrow">${esc(p.number||'—')} · ${esc(p.name)} <small class="muted">${esc(p.position||'')}</small></div>`).join('')||'<div class="empty">ยังไม่ได้บันทึกรายชื่อ</div>'}</section>`}
+function renderTeamPortal(){let el=document.getElementById('teamPortal');if(!el)return;let id='';try{id=viewedTeamId||activeTeamId}catch(e){}if(!id){el.classList.add('hidden');el.innerHTML='';return}let t=getTeam(id),sp=teamSpace(id),stats=teamPlayerStats(id),played=schedule().filter(m=>(m.a===id||m.b===id)&&m.homeScore!==null&&m.awayScore!==null),gf=played.reduce((n,m)=>n+(m.a===id?m.homeScore:m.awayScore),0),ga=played.reduce((n,m)=>n+(m.a===id?m.awayScore:m.homeScore),0),lineup=sp.lineup.slice(0,7),report=`<div class="lineup-report"><img class="teamlogo-large" src="${esc(t.logo||'')}" alt="โลโก้ทีม"><h2>${esc(t.name)}</h2><table class="report-table"><thead><tr><th colspan="4" style="text-align:center">Official! 7 Line-up</th></tr><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${lineup.some(p=>(p.name||'').trim())?lineup.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name||'')}</td><td>${esc(p.position||'—')}</td><td>${esc(p.number||'—')}</td></tr>`).join(''):`<tr><td colspan="4"><div class="report-empty">ยังไม่ได้บันทึกรายชื่อผู้เล่นตัวจริง</div></td></tr>`}</tbody></table></div>`,editor=`<button class="btn primary lineup-edit-toggle" onclick="teamEditorOpen=!teamEditorOpen;renderTeamPortal()">${teamEditorOpen?'ย่อ / ซ่อนแบบฟอร์ม':'แก้ไขรายชื่อทีม'}</button>${teamEditorOpen?`<div class="lineup-editor"><div class="tablewrap"><table class="lineup-table"><thead><tr><th>#</th><th>ชื่อให้เรียก/ประกาศ</th><th>ตำแหน่ง</th><th>เบอร์เสื้อ</th></tr></thead><tbody>${Array.from({length:7},(_,i)=>lineupRow(sp,i)).join('')}</tbody></table></div><div class="field"><label>ผู้จัดการทีม</label><input class="control" value="${esc(sp.manager||'')}" onchange="updateTeamSpace('${id}','manager',this.value)"></div><div class="actions"><button class="btn primary" onclick="saveTeamSpace('${id}')">บันทึก Line-up</button><button class="btn" onclick="resetLineup('${id}')">รีเซตไลน์อัพ</button></div></div>`:''}`;el.classList.remove('hidden');el.innerHTML=`<div class="cardhead"><h2>♟️ พื้นที่ทีม / สโมสร · ${esc(t.name)}</h2><button class="btn sm" onclick="closeTeamView()">ปิด</button></div><div class="team-profile-stats"><div><b>${gf}</b><small>ประตูได้</small></div><div><b>${ga}</b><small>ประตูเสีย</small></div><div><b>${played.length}</b><small>แข่ง</small></div><div><b>${gf-ga>0?'+':''}${gf-ga}</b><small>ผลต่าง</small></div></div><section class="card sectiongap"><h2>⚽ ดาวซัลโวของทีม</h2>${stats.length?stats.map((p,i)=>`<div class="rankrow"><span class="ranknum">${i+1}</span>${esc(p.name)}<strong>${p.goals} ประตู</strong></div>`).join(''):'<div class="empty">ยังไม่มีข้อมูลผู้ทำประตู</div>'}</section><section class="card sectiongap"><h2>👟 สถิติแอสซิสต์</h2>${stats.filter(p=>p.assists).map(p=>`<div class="rankrow">${esc(p.name)}<strong>${p.assists}</strong></div>`).join('')||'<div class="empty">ยังไม่มีข้อมูลแอสซิสต์</div>'}</section>${report}${editor}<section class="card sectiongap"><h2>📋 รายชื่อนักเตะในทีม</h2>${sp.lineup.filter(p=>(p.name||'').trim()).map((p,i)=>`<div class="rankrow">${esc(p.number||'—')} · ${esc(p.name)} <small class="muted">${esc(p.position||'')}</small></div>`).join('')||'<div class="empty">ยังไม่ได้บันทึกรายชื่อ</div>'}</section>`}
 function saveTeamSpace(id){if(activeTeamId!==id)return;save();teamEditorOpen=false;renderTeamPortal();toast('บันทึกรายชื่อทีมแล้ว')}
 function saveBestPlayer(){if(!isAdmin)return;let name=document.getElementById('bestName').value.trim();if(!name)return toast('กรอกชื่อผู้เล่น');state.bestPlayers=state.bestPlayers||[];state.bestPlayers.push({name,team:document.getElementById('bestTeam').value,rating:Number(document.getElementById('bestRating').value)||0,position:document.getElementById('bestPosition').value.trim()});state.bestPlayers=state.bestPlayers.slice(-7);save()}
 function saveManualScorer(){if(!isAdmin)return;let name=document.getElementById('manualScorerName').value.trim(),goals=Number(document.getElementById('manualScorerGoals').value);if(!name)return toast('กรอกชื่อ');state.manualScorers=state.manualScorers||[];state.manualScorers.push({name,goals:Math.max(0,goals||0)});state.manualScorers.sort((a,b)=>b.goals-a.goals);state.manualScorers=state.manualScorers.slice(0,6);save()}
@@ -3141,7 +3149,7 @@ function renderCupUI(){
  if(homeGrid){
   const mengboHead=homeGrid.querySelector('.card:has(#menuAnnouncement) .cardhead h2');if(mengboHead)mengboHead.textContent='📢 ประกาศการแข่งขัน';
   // Remove the old signature panel, MONER, field finance and old ONANA group promotions.
-  homeGrid.querySelectorAll('.card').forEach(c=>{const t=(c.innerText||'').toLowerCase();if(t.includes('สั่งทำเสื้อกับ moner')||t.includes('team finance')||t.includes('ค่าสนาม')||t.includes('onana play')||t.includes('เข้ากลุ่มเตะบอลวันปกติ')||t.includes('สถานะภาพถ่าย'))c.remove()});
+  homeGrid.querySelectorAll('.card').forEach(c=>{const t=(c.innerText||'').toLowerCase();if(t.includes('สั่งทำเสื้อกับ moner')||t.includes('team finance')||t.includes('ค่าสนาม')||t.includes('onana play')||t.includes('เข้ากลุ่มเตะบอลวันปกติ')||(t.includes('สถานะภาพถ่าย')&&!c.querySelector('#menuAnnouncement')))c.remove()});
   const legacyPhoto=$('photoStateText');if(legacyPhoto)legacyPhoto.remove();
   homeGrid.querySelectorAll('.photo-notice-options').forEach(n=>{const f=n.closest('.field');if(f)f.remove()});
   $('mengboTiles')?.remove();
@@ -3427,7 +3435,7 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
  const baseTeamPortal=window.renderTeamPortal;
  window.renderTeamPortal=function(){
   if(typeof baseTeamPortal==='function')baseTeamPortal();
-  const el=$('teamPortal'),id=(typeof viewedTeamId!=='undefined'&&viewedTeamId)||(typeof activeTeamId!=='undefined'&&activeTeamId);
+  const el=$('teamPortal');let id=null;try{id=viewedTeamId}catch(e){}try{id=id||activeTeamId}catch(e){}
   if(!el||!id||el.classList.contains('hidden'))return;
   const played=schedule().filter(m=>(m.a===id||m.b===id)&&m.homeScore!=null&&m.awayScore!=null);
   let w=0,d=0,l=0,gf=0,ga=0;
@@ -3854,6 +3862,279 @@ body.satit-dark-mode .schedule-meta-grid>div{background:#29283f;border-color:#4b
  .schedule-actions{width:100%}
 }
 </style>
+
+
+<style id="satit-requested-adjustments-v1">
+/* Requested: compact team crests in every fixture row */
+.fixture-club img{width:21px!important;height:21px!important}
+.fixture-club .teamlink-name{gap:5px;font-size:11px}
+@media(max-width:520px){.fixture-club img{width:19px!important;height:19px!important}.fixture-club .teamlink-name{font-size:9px;gap:3px}}
+/* Restore the compact group standings beside the fixtures on desktop */
+@media(min-width:701px){
+ #home section.card.home-mini-standings{grid-column:span 4!important}
+ #home .grid>section.card:has(#homeMatches){grid-column:span 8}
+}
+@media(max-width:700px){#home section.card.home-mini-standings{grid-column:span 12!important}}
+/* Remove the obsolete theme / notification settings block from the drawer */
+.drawer-settings{display:none!important}
+/* Announcement rich-text tools */
+.announcement-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.announcement-toolbar .btn{min-width:34px}
+.announcement-toolbar .announcement-size{width:auto;min-height:32px;padding:5px 8px;font-size:11px}
+.announcement-color{display:inline-flex;align-items:center;gap:5px;border:1px solid #dedce5;border-radius:9px;padding:4px 8px;font-size:11px;color:#555}
+.announcement-color input{width:25px;height:24px;padding:0;border:0;background:transparent}
+.announcement-editor{min-height:130px;max-height:420px;overflow:auto;white-space:pre-wrap;line-height:1.75;padding:12px!important;outline:none}
+.announcement-editor:empty:before{content:attr(data-placeholder);color:#999;pointer-events:none}
+.announcement-editor:focus{border-color:#8e6a8b!important;box-shadow:0 0 0 3px rgba(109,92,174,.12)}
+</style>
+<script id="satit-requested-adjustments-v1-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const allowed=new Set(['B','STRONG','I','EM','U','BR','P','DIV','UL','OL','LI','FONT','SPAN']);
+ function cleanAnnouncement(html){
+  const doc=new DOMParser().parseFromString(String(html||''),'text/html');
+  function clean(node){
+   [...node.childNodes].forEach(child=>{
+    if(child.nodeType===Node.TEXT_NODE)return;
+    if(child.nodeType!==Node.ELEMENT_NODE){child.remove();return}
+    if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return}
+    [...child.attributes].forEach(a=>{
+     const k=a.name.toLowerCase();
+     if(child.tagName==='FONT'&&['color','size'].includes(k))return;
+     if(child.tagName==='SPAN'&&k==='style'){
+      const color=child.style.color,size=child.style.fontSize;
+      child.removeAttribute('style');
+      if(color&&/^#[0-9a-f]{3,8}$/i.test(color))child.style.color=color;
+      if(size&&/^(?:[1-5](?:\.\d+)?)(?:px|em|rem|%)$/.test(size))child.style.fontSize=size;
+      return;
+     }
+     child.removeAttribute(a.name);
+    });
+    clean(child);
+   });
+  }
+  clean(doc.body);
+  return doc.body.innerHTML;
+ }
+ window.formatMenuAnnouncement=function(command,value){
+  const editor=$('menuAnnouncementInput');if(!editor||!document.body.classList.contains('isadmin'))return;
+  editor.focus();
+  if(command==='size')document.execCommand('fontSize',false,String(value||3));
+  else if(command==='color')document.execCommand('foreColor',false,String(value||'#373653'));
+  else document.execCommand(command,false,null);
+ };
+ const previousRender=window.render;
+ if(typeof previousRender==='function'){
+  window.render=function(){
+   const result=previousRender.apply(this,arguments);
+   const editor=$('menuAnnouncementInput'),display=$('menuAnnouncement');
+   if(editor&&display&&typeof state!=='undefined'){
+    const safe=cleanAnnouncement(state.announcement||'');
+    display.innerHTML=safe;
+    if(document.activeElement!==editor)editor.innerHTML=safe;
+   }
+   return result;
+  };
+ }
+ window.saveMenuAnnouncement=function(){
+  const editor=$('menuAnnouncementInput');if(!editor||!window.isAdmin&&!(typeof isAdmin!=='undefined'&&isAdmin))return;
+  state.announcement=cleanAnnouncement(editor.innerHTML);
+  save();
+  toast('บันทึกประกาศแล้ว');
+ };
+ window.clearMenuAnnouncement=function(){
+  if(typeof isAdmin!=='undefined'&&!isAdmin)return;
+  state.announcement='';
+  save();
+  toast('ล้างประกาศแล้ว');
+ };
+ // Refresh the restored mini-table once after the existing initialization completes.
+ document.addEventListener('DOMContentLoaded',function(){
+  const card=$('miniStandings')?.closest('section.card');
+  if(card)card.classList.add('home-mini-standings');
+ });
+})();
+</script>
+
+
+<style id="satit-user-requested-fixes-v2">
+/* Compact match crests: reduce oversized club logos without changing team assets. */
+#homeMatches .match .fixture-club img,
+#scheduleList .match .fixture-club img,
+.team-fixtures .match .fixture-club img,
+.match .club .crest,
+.match .club img,
+.match .crest img{
+  width:26px!important;height:26px!important;max-width:26px!important;
+  min-width:26px!important;object-fit:contain!important;flex:none!important;
+}
+#homeMatches .match .fixture-club .teamlink-name,
+#scheduleList .match .fixture-club .teamlink-name{
+  gap:6px!important;
+}
+@media(max-width:520px){
+  #homeMatches .match .fixture-club img,
+  #scheduleList .match .fixture-club img,
+  .team-fixtures .match .fixture-club img,
+  .match .club .crest,
+  .match .club img,
+  .match .crest img{
+    width:22px!important;height:22px!important;max-width:22px!important;min-width:22px!important;
+  }
+}
+/* Each fixture keeps its own status control and its own live/finished appearance. */
+.match-status-wrap{min-width:0}
+.match-status-select{cursor:pointer}
+.match-live-special{background:linear-gradient(110deg,#4C4B73 0%,#15A8FA 100%)!important}
+.match-live-special .matchtop{color:#fff!important}
+.match-status-label.is-live{animation:statusBlink .8s infinite}
+/* The mini Group A/B standings stay compact alongside the home fixtures. */
+#home section.card.home-mini-standings{display:block!important;visibility:visible!important}
+.home-mini-standings .group-table{min-width:0!important;width:100%!important;table-layout:auto}
+.home-mini-standings .tablewrap{overflow:hidden!important}
+.home-mini-standings .group-table th,.home-mini-standings .group-table td{padding:7px 5px!important}
+.home-mini-standings .gt-team img{width:23px!important;height:23px!important}
+@media(min-width:701px){
+  #home section.card.home-mini-standings{grid-column:span 4!important}
+  #home .grid>section.card:has(#homeMatches){grid-column:span 8!important}
+}
+@media(max-width:700px){
+  #home section.card.home-mini-standings{grid-column:span 12!important}
+}
+/* Rich-text toolbar for the existing persistent competition rules / announcements editor. */
+.rules-rich-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.rules-rich-toolbar .btn{min-width:34px;min-height:32px;padding:5px 9px}
+.rules-rich-toolbar select{width:auto;min-height:32px;padding:5px 8px}
+.rules-rich-color{display:inline-flex;align-items:center;gap:5px;border:1px solid #dedce5;border-radius:9px;padding:3px 8px;font-size:11px;color:#555}
+.rules-rich-color input{width:25px;height:24px;padding:0;border:0;background:transparent}
+.rules-rich-editor{min-height:125px;max-height:460px;overflow:auto;white-space:normal;line-height:1.8;padding:12px!important;outline:none}
+.rules-rich-editor:empty:before{content:attr(data-placeholder);color:#999;pointer-events:none}
+.rules-rich-editor:focus{border-color:#8e6a8b!important;box-shadow:0 0 0 3px rgba(109,92,174,.12)}
+#leagueRules{white-space:normal!important;overflow-wrap:anywhere}
+#cruciblePersonalFeatures>.feature-card:has(.theme-toggle){display:none!important}
+</style>
+<script id="satit-user-requested-fixes-v2-script">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const allowed=new Set(['B','STRONG','I','EM','U','BR','P','DIV','UL','OL','LI','SPAN','FONT']);
+ function cleanRulesHTML(input){
+  const doc=new DOMParser().parseFromString(String(input||''),'text/html');
+  function walk(node){
+   [...node.childNodes].forEach(child=>{
+    if(child.nodeType===Node.TEXT_NODE)return;
+    if(child.nodeType!==Node.ELEMENT_NODE){child.remove();return;}
+    if(!allowed.has(child.tagName)){child.replaceWith(...child.childNodes);return;}
+    [...child.attributes].forEach(attr=>{
+     const key=attr.name.toLowerCase();
+     if(child.tagName==='FONT'&&['color','size'].includes(key))return;
+     if(child.tagName==='SPAN'&&key==='style'){
+      const color=child.style.color,size=child.style.fontSize;
+      child.removeAttribute('style');
+      if(color&&/^(#[0-9a-f]{3,8}|rgb\([0-9 ,.%]+\))$/i.test(color))child.style.color=color;
+      if(size&&/^(?:[8-9]|[1-4][0-9]|5[0-6])px$/.test(size))child.style.fontSize=size;
+      return;
+     }
+     child.removeAttribute(attr.name);
+    });
+    walk(child);
+   });
+  }
+  walk(doc.body);
+  return doc.body.innerHTML;
+ }
+ function installRulesEditor(){
+  const old=$('leagueRulesInput');
+  if(!old||$('leagueRulesRichInput'))return;
+  const toolbar=document.createElement('div');
+  toolbar.className='rules-rich-toolbar';
+  toolbar.setAttribute('role','toolbar');
+  toolbar.setAttribute('aria-label','เครื่องมือจัดรูปแบบกติกาและประกาศ');
+  toolbar.innerHTML=`
+   <button type="button" class="btn sm" data-cmd="bold" title="ตัวหนา"><b>B</b></button>
+   <button type="button" class="btn sm" data-cmd="italic" title="ตัวเอียง"><i>I</i></button>
+   <button type="button" class="btn sm" data-cmd="underline" title="ขีดเส้นใต้"><u>U</u></button>
+   <select class="control" aria-label="ขนาดตัวอักษร" id="rulesFontSize"><option value="">ขนาดตัวอักษร</option><option value="2">เล็ก</option><option value="3">ปกติ</option><option value="4">ใหญ่</option><option value="5">ใหญ่มาก</option><option value="6">หัวข้อ</option></select>
+   <label class="rules-rich-color">สี <input id="rulesFontColor" type="color" value="#373653" aria-label="สีตัวอักษร"></label>
+   <button type="button" class="btn sm" data-cmd="removeFormat">ล้างรูปแบบ</button>`;
+  const editor=document.createElement('div');
+  editor.id='leagueRulesRichInput';
+  editor.className='control rules-rich-editor';
+  editor.contentEditable='true';
+  editor.setAttribute('role','textbox');
+  editor.setAttribute('aria-label','เขียนกติกาและประกาศการแข่งขัน');
+  editor.setAttribute('aria-multiline','true');
+  editor.dataset.placeholder='พิมพ์กติกาและประกาศให้ผู้เข้าร่วมลีกทราบ';
+  editor.innerHTML=cleanRulesHTML((typeof state!=='undefined'&&state.rules)||old.value||'');
+  old.insertAdjacentElement('beforebegin',toolbar);
+  old.insertAdjacentElement('beforebegin',editor);
+  old.hidden=true;
+  old.setAttribute('aria-hidden','true');
+  toolbar.querySelectorAll('[data-cmd]').forEach(btn=>{
+   btn.addEventListener('mousedown',e=>e.preventDefault());
+   btn.addEventListener('click',()=>{
+    editor.focus();
+    document.execCommand(btn.dataset.cmd,false,null);
+   });
+  });
+  $('rulesFontSize').addEventListener('change',e=>{
+   if(!e.target.value)return;
+   editor.focus();document.execCommand('fontSize',false,e.target.value);e.target.value='';
+  });
+  $('rulesFontColor').addEventListener('input',e=>{
+   editor.focus();document.execCommand('foreColor',false,e.target.value);
+  });
+ }
+ window.saveLeagueRules=function(){
+  if(!(window.isAdmin||(typeof isAdmin!=='undefined'&&isAdmin)))return toast('กรุณาเข้าสู่ระบบ Admin ก่อน');
+  const editor=$('leagueRulesRichInput');
+  const old=$('leagueRulesInput');
+  const html=cleanRulesHTML(editor?editor.innerHTML:(old?.value||'').replace(/\n/g,'<br>'));
+  state.rules=html;
+  if(old)old.value=editor?editor.innerText:'';
+  if(typeof save==='function')save();
+  else{
+   try{localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state))}catch(e){}
+   if(typeof render==='function')render();
+  }
+  toast('บันทึกกติกาและประกาศถาวรแล้ว');
+ };
+ const previousRender=window.render;
+ if(typeof previousRender==='function'){
+  window.render=function(){
+   const result=previousRender.apply(this,arguments);
+   try{
+    const html=cleanRulesHTML((typeof state!=='undefined'&&state.rules)||'');
+    const display=$('leagueRules'),editor=$('leagueRulesRichInput'),old=$('leagueRulesInput');
+    if(display)display.innerHTML=html||'รอแอดมินประกาศกติกาการแข่งขัน';
+    if(editor&&document.activeElement!==editor)editor.innerHTML=html;
+    if(old)old.value=editor?editor.innerText:(typeof state!=='undefined'?state.rules||'':'');
+    const box=$('cruciblePersonalFeatures');
+    if(box)box.querySelectorAll(':scope > .feature-card').forEach(card=>{
+     if(card.querySelector('.theme-toggle'))card.remove();
+    });
+   }catch(e){console.warn('Rules editor refresh:',e)}
+   return result;
+  };
+ }
+ const previousAdded=window.renderAddedFeatures;
+ if(typeof previousAdded==='function'){
+  window.renderAddedFeatures=function(){
+   const result=previousAdded.apply(this,arguments);
+   const box=$('cruciblePersonalFeatures');
+   if(box)box.querySelectorAll(':scope > .feature-card').forEach(card=>{
+    if(card.querySelector('.theme-toggle'))card.remove();
+   });
+   return result;
+  };
+ }
+ installRulesEditor();
+ // Keep the home mini-table and editor available after the page's normal render cycle.
+ const run=()=>{installRulesEditor();const box=$('cruciblePersonalFeatures');if(box)box.querySelectorAll(':scope > .feature-card').forEach(card=>{if(card.querySelector('.theme-toggle'))card.remove()});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
+</script>
 
 </body>
 </html>
