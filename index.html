@@ -521,7 +521,7 @@ async function submitMessage(type,name,text){let msg={type,name:name||'ไม่
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function getTeam(id){return state.teams.find(t=>t.id===id)||{id,name:id,logo:'',desc:''}}function crest(id){let t=getTeam(id);return `<span class="crest">${t.logo?`<img src="${esc(t.logo)}" alt="${esc(t.name)}">`:esc(t.name.slice(0,2))}</span>`}
 function schedule(){const dayCounts={};return state.fixtures.map((m,i)=>{const date=m.date||FIXTURE_ROWS[i]?.[4];dayCounts[date]=(dayCounts[date]||0)+1;return {...m,i,dayNo:dayCounts[date],date,start:m.start||FIXTURE_ROWS[i]?.[2],end:m.end||FIXTURE_ROWS[i]?.[3],note:(m.note??FIXTURE_ROWS[i]?.[5]??'')}})}function timeFor(m){return `${m.start}–${m.end}`}
 function matchHTML(m){let date=({'2026-11-22':'อาทิตย์ 22 พ.ย.','2026-11-29':'อาทิตย์ 29 พ.ย.','2026-12-05':'เสาร์ 5 ธ.ค.','2026-12-06':'อาทิตย์ 6 ธ.ค.'})[m.date]||m.date,done=m.homeScore!==null&&m.awayScore!==null;return `<div class="match"><div class="matchtop"><span>คู่ที่ ${m.dayNo||m.i+1} · ${date} · ${timeFor(m)} น.</span><span>${done?'FT':'โปรแกรม'}</span></div><div class="versus"><div class="club">${crest(m.a)}<span>${esc(getTeam(m.a).name)}</span></div><div class="score">${done?m.homeScore+' : '+m.awayScore:'VS'}</div><div class="club"><span>${esc(getTeam(m.b).name)}</span>${crest(m.b)}</div></div>${isAdmin?`<div class="actions" style="margin-top:9px"><label class="foot">${esc(getTeam(m.a).name)} <input class="control" style="width:60px" type="number" min="0" value="${state.scoreDrafts?.[m.i]?.homeScore??m.homeScore??''}" oninput="setScore(${m.i},'homeScore',this.value)"></label><label class="foot">${esc(getTeam(m.b).name)} <input class="control" style="width:60px" type="number" min="0" value="${state.scoreDrafts?.[m.i]?.awayScore??m.awayScore??''}" oninput="setScore(${m.i},'awayScore',this.value)"></label><button class="btn sm" onclick="clearScore(${m.i})">ล้างสกอร์</button><button class="btn primary sm" onclick="confirmScore(${m.i})">ยืนยันผลสกอร์</button><span class="pill">${m.confirmed?'ยืนยันแล้ว':'ยังไม่ยืนยัน'}</span></div>`:''}</div>`}
-function setScore(i,k,v){if(!isAdmin)return;state.scoreDrafts=state.scoreDrafts||{};state.scoreDrafts[i]=state.scoreDrafts[i]||{};if(v===''){state.scoreDrafts[i][k]=null}else{let n=Number(v);if(!Number.isFinite(n)||n<0||!Number.isInteger(n))return toast('กรอกสกอร์เป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป');state.scoreDrafts[i][k]=n}try{localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state))}catch(e){console.warn('Draft score local save failed',e)}}function clearScore(i){if(state.scoreDrafts)delete state.scoreDrafts[i];state.fixtures[i].homeScore=null;state.fixtures[i].awayScore=null;state.fixtures[i].confirmed=false;save()}async function confirmScore(i){if(!isAdmin)return;let d=state.scoreDrafts?.[i]||{},m=state.fixtures[i];if(!m)return toast('ไม่พบแมตช์ที่ต้องการบันทึก');let home=Object.prototype.hasOwnProperty.call(d,'homeScore')?d.homeScore:m.homeScore,away=Object.prototype.hasOwnProperty.call(d,'awayScore')?d.awayScore:m.awayScore;if(home===null||away===null||home===undefined||away===undefined||!Number.isInteger(Number(home))||!Number.isInteger(Number(away))||Number(home)<0||Number(away)<0)return toast('กรอกสกอร์ทั้งสองทีมเป็นจำนวนเต็มก่อนยืนยัน');m.homeScore=Number(home);m.awayScore=Number(away);m.confirmed=true;state.matchStatuses=state.matchStatuses||{};state.matchStatuses[i]='Full Time';state.liveMatches=state.liveMatches||{};state.liveMatches[i]=false;if(state.scoreDrafts)delete state.scoreDrafts[i];save();toast('บันทึกสกอร์แมตช์ '+(i+1)+' แล้ว') }
+function setScore(i,k,v){if(!isAdmin)return;state.scoreDrafts=state.scoreDrafts||{};state.scoreDrafts[i]=state.scoreDrafts[i]||{};if(v===''){state.scoreDrafts[i][k]=null}else{let n=Number(v);if(!Number.isFinite(n)||n<0||!Number.isInteger(n))return toast('กรอกสกอร์เป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป');state.scoreDrafts[i][k]=n}try{localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state))}catch(e){console.warn('Draft score local save failed',e)}}function clearScore(i){if(state.scoreDrafts)delete state.scoreDrafts[i];state.fixtures[i].homeScore=null;state.fixtures[i].awayScore=null;state.fixtures[i].confirmed=false;save()}async function confirmScore(i){if(!isAdmin)return;let d=state.scoreDrafts?.[i]||{},m=state.fixtures[i];if(!m)return toast('ไม่พบแมตช์ที่ต้องการบันทึก');let home=Object.prototype.hasOwnProperty.call(d,'homeScore')?d.homeScore:m.homeScore,away=Object.prototype.hasOwnProperty.call(d,'awayScore')?d.awayScore:m.awayScore;if(home===null||away===null||home===undefined||away===undefined||!Number.isInteger(Number(home))||!Number.isInteger(Number(away))||Number(home)<0||Number(away)<0)return toast('กรอกสกอร์ทั้งสองทีมเป็นจำนวนเต็มก่อนยืนยัน');m.homeScore=Number(home);m.awayScore=Number(away);m.confirmed=true;state.matchStatuses=state.matchStatuses||{};state.matchStatuses[i]='Finished';state.liveMatches=state.liveMatches||{};state.liveMatches[i]=false;if(state.scoreDrafts)delete state.scoreDrafts[i];save();toast('บันทึกสกอร์แมตช์ '+(i+1)+' แล้ว') }
 function standings(){let rows=state.teams.map(t=>({id:t.id,P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0}));for(let m of state.fixtures){if(m.homeScore===null||m.awayScore===null)continue;let a=rows.find(x=>x.id===m.a),b=rows.find(x=>x.id===m.b);a.P++;b.P++;a.GF+=m.homeScore;a.GA+=m.awayScore;b.GF+=m.awayScore;b.GA+=m.homeScore;if(m.homeScore>m.awayScore){a.W++;b.L++;a.PTS+=3}else if(m.homeScore<m.awayScore){b.W++;a.L++;b.PTS+=3}else{a.D++;b.D++;a.PTS++;b.PTS++}}return rows.sort((a,b)=>b.PTS-a.PTS||(b.GF-b.GA)-(a.GF-a.GA)||b.GF-a.GF)}
 function tableRowsFor(matches){let rows=state.teams.map(t=>({id:t.id,P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0}));for(const m of matches){if(m.homeScore===null||m.awayScore===null||m.homeScore===undefined||m.awayScore===undefined)continue;let a=rows.find(x=>x.id===m.a),b=rows.find(x=>x.id===m.b);if(!a||!b)continue;let hs=Number(m.homeScore),as=Number(m.awayScore);a.P++;b.P++;a.GF+=hs;a.GA+=as;b.GF+=as;b.GA+=hs;if(hs>as){a.W++;b.L++;a.PTS+=3}else if(hs<as){b.W++;a.L++;b.PTS+=3}else{a.D++;b.D++;a.PTS++;b.PTS++}}return rows.sort((a,b)=>b.PTS-a.PTS||(b.GF-b.GA)-(a.GF-a.GA)||b.GF-a.GF)}
 function previousWeekRanks(){let dates=[...new Set(state.fixtures.map(m=>m.date))].sort();let scoredDates=dates.filter(d=>state.fixtures.some(m=>m.date===d&&m.homeScore!==null&&m.awayScore!==null));if(!scoredDates.length)return {};let currentDate=scoredDates[scoredDates.length-1],prior=state.fixtures.filter(m=>m.date<currentDate);let rows=tableRowsFor(prior);return Object.fromEntries(rows.map((r,i)=>[r.id,i+1]))}
@@ -3264,14 +3264,19 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
  const safe=v=>typeof esc==='function'?esc(v):String(v??'');
  const teamShort={a1:'สาธิตมช. ก.',a2:'นวมินทร์ จูเนียร์',a3:'มงฟอร์ตฯ',a4:'วารีเชียงใหม่',b1:'สาธิตมช.ข.',b2:'นวมินทร์ เอฟซี',b3:'ยุพราชวิทยาลัย',b4:'ดาราวิทยาลัย'};
  const statusOptions=[
-  ['Upcoming','กำลังจะเริ่ม...'],
-  ['Live','◉ Live!'],
-  ['Live2','◉ Live! (ครึ่งหลัง)'],
-  ['Finished','ยืนยันผลและเสร็จสิ้น']
+  ['Upcoming','กำลังแข่งขัน...'],
+  ['Live','• Live!'],
+  ['Finished','จบการแข่งขัน']
  ];
  function ensureState(){
   state.matchStatuses=state.matchStatuses||{};
-  (state.fixtures||[]).forEach((m,i)=>{if(!state.matchStatuses[i])state.matchStatuses[i]='Upcoming'});
+  (state.fixtures||[]).forEach((m,i)=>{
+  const current=state.matchStatuses[i];
+  if(!current)state.matchStatuses[i]='Upcoming';
+  else if(current==='Live2')state.matchStatuses[i]='Live';
+  else if(current==='Full Time'||current==='FT'||current==='Completed')state.matchStatuses[i]='Finished';
+  else if(!['Upcoming','Live','Finished'].includes(current))state.matchStatuses[i]='Upcoming';
+ });
   state.platformSettings=state.platformSettings||{theme:'normal',notifications:true,sound:true};
   state.messages=Array.isArray(state.messages)?state.messages:[];
   state.teamSpaces=state.teamSpaces||{};
@@ -3313,7 +3318,6 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
 
  // Move the existing team portal page content and all existing tools are preserved.
  const oldMap=document.querySelector('#home .map-location-card');if(oldMap)oldMap.remove();
- const oldMini=document.querySelector('#home section.card:has(#miniStandings)');if(oldMini)oldMini.remove();
  // Home rules remain the final home card as requested.
  const homeGrid=document.querySelector('#home .grid');
  const rules=homeGrid?.querySelector('section:has(#leagueRules)');
@@ -3386,7 +3390,7 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
   const bn=b?(names[b.id]||b.name):({'A1':'อันดับ 1 สาย A','A2':'อันดับ 2 สาย A','B1':'อันดับ 1 สาย B','B2':'อันดับ 2 สาย B','L13':'ผู้แพ้คู่ 13','L14':'ผู้แพ้คู่ 14','W13':'ผู้ชนะคู่ 13','W14':'ผู้ชนะคู่ 14'}[KO_ROWS[m.i-12]?.b]||'รอทีม');
   const status=state.matchStatuses?.[m.i]||'Upcoming';
   const label=(statusOptions.find(x=>x[0]===status)||statusOptions[0])[1];
-  const live=status==='Live'||status==='Live2';
+  const live=status==='Live';
   const statusUI=isAdmin?`<select class="status-select match-status-select" aria-label="สถานะการแข่งขัน" onchange="setCupMatchStatus(${m.i},this.value)">${statusOptions.map(([v,l])=>`<option value="${v}" ${v===status?'selected':''}>${l}</option>`).join('')}</select>`:`<span class="match-status-label ${live?'is-live':''} ${status==='Finished'?'is-finished':''}">${label}</span>`;
   const score=done?`${m.homeScore} : ${m.awayScore}`:'— : —';
   const time=(m.start||'').replace(':','.');
@@ -3409,23 +3413,20 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
  };
 
  window.setCupMatchStatus=async function(i,v){
-  if(!isAdmin)return;
-  if(!statusOptions.some(x=>x[0]===v))return;
-  const m=state.fixtures[i];if(!m)return;
-  if(v==='Finished'){
-   const draft=state.scoreDrafts?.[i]||{};
-   const h=Object.prototype.hasOwnProperty.call(draft,'homeScore')?draft.homeScore:m.homeScore;
-   const a=Object.prototype.hasOwnProperty.call(draft,'awayScore')?draft.awayScore:m.awayScore;
-   if(h==null||a==null||h===''||a===''){toast('กรอกสกอร์ทั้งสองทีมก่อนยืนยันผล');return render()};
-   m.homeScore=Number(h);m.awayScore=Number(a);m.confirmed=true;delete state.scoreDrafts[i];
-  }
+  if(!isAdmin)return toast('กรุณาเข้าสู่ระบบ Admin ก่อน');
+  if(!statusOptions.some(x=>x[0]===v))return toast('สถานะการแข่งขันไม่ถูกต้อง');
+  const m=state.fixtures?.[i];if(!m)return toast('ไม่พบคู่แข่งขันนี้');
+  state.matchStatuses=state.matchStatuses||{};
   state.matchStatuses[i]=v;
   try{
    localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state));
    if(isAdmin&&typeof saveCloud==='function')await saveCloud();
    render();
-   toast(v==='Finished'?'ยืนยันผลและปิดการแข่งขันแล้ว':'อัปเดตสถานะการแข่งขันแล้ว');
-  }catch(e){console.error(e);toast('บันทึกสถานะไม่สำเร็จ: '+(e.message||''))}
+   toast(v==='Finished'?'เปลี่ยนสถานะเป็นจบการแข่งขันแล้ว':v==='Live'?'เปิดสถานะ Live! แล้ว':'เปลี่ยนสถานะการแข่งขันแล้ว');
+  }catch(e){
+   console.error('Match status save failed:',e);
+   toast('บันทึกสถานะไม่สำเร็จ: '+(e.message||'ตรวจสอบการเชื่อมต่อ'));
+  }
  };
  // Make old status callback route to the four-state system.
  window.setMatchStatus=function(i,v){return window.setCupMatchStatus(i,v==='Live!'?'Live':v==='Upcoming'?'Upcoming':v==='Finished'?'Finished':v)};
@@ -3511,7 +3512,13 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
  window.renderTeams=function(){if(typeof oldRenderTeams==='function')oldRenderTeams();};
 
  // Ensure current statuses are persisted locally and reflected on all match rows.
- (state.fixtures||[]).forEach((m,i)=>{if(!state.matchStatuses[i])state.matchStatuses[i]='Upcoming'});
+ (state.fixtures||[]).forEach((m,i)=>{
+  const current=state.matchStatuses[i];
+  if(!current)state.matchStatuses[i]='Upcoming';
+  else if(current==='Live2')state.matchStatuses[i]='Live';
+  else if(current==='Full Time'||current==='FT'||current==='Completed')state.matchStatuses[i]='Finished';
+  else if(!['Upcoming','Live','Finished'].includes(current))state.matchStatuses[i]='Upcoming';
+ });
  try{localStorage.setItem('satitu-youth-cup-state-v1',JSON.stringify(state.platformSettings||{}))}catch(e){}
  paintDrawer();updateAdminWorkspace();renderPlatformSettings();
  setTimeout(()=>{try{paintDrawer();updateAdminWorkspace();renderPlatformSettings();if(typeof render==='function')render()}catch(e){console.error('Menu restoration patch:',e)}},700);
@@ -3523,7 +3530,7 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
 .navitem .navico{width:28px!important;height:28px!important;object-fit:contain!important}
 .nav-fallback{display:none;place-items:center;width:28px;height:28px;flex:none;font-size:18px}
 .navitem span:last-child{font-weight:650}
-#home .map-location-card,#home section.card:has(#miniStandings){display:none!important}
+#home .map-location-card{display:none!important}
 #home .grid>section:has(#leagueRules){order:99}
 #standings .title,#teams .title,#honors .title{margin-top:5px}
 .teamlogo,.match .crest{width:34px!important;height:34px!important}
@@ -3694,16 +3701,17 @@ body.satit-dark-mode .map-preview{background:#29283f;color:#f3f1f7}
   const home=$('home'),grid=home?.querySelector('.grid');if(!grid)return;
   let card=$('miniStandings')?.closest('section.card');
   if(!card){
-   card=document.createElement('section');card.className='card s12';card.innerHTML='<div id="miniStandings"></div>';
+   card=document.createElement('section');
+   card.className='card s12 home-mini-standings';
+   card.innerHTML='<div id="miniStandings"></div>';
    const scheduleCard=grid.querySelector('#homeMatches')?.closest('section.card');
    if(scheduleCard)scheduleCard.insertAdjacentElement('afterend',card);else grid.prepend(card);
   }
-  card.classList.add('home-mini-standings');
+  card.classList.add('home-mini-standings','s12');
+  card.style.display='block';card.style.visibility='visible';
   const host=$('miniStandings');
-  if(host){
-   host.innerHTML=`<div class="cardhead"><div><h2>🏆 ตารางคะแนนการแข่งขัน</h2><span class="pill">LIVE STANDINGS</span></div><button class="btn sm" onclick="go('standings')">ดู →</button></div>${typeof groupTable==='function'?groupTable('A',true)+groupTable('B',true):'<div class="empty">กำลังโหลดตารางคะแนน</div>'}`;
-  }
-  // Keep the table immediately after fixtures and before the remaining homepage modules.
+  if(host&&typeof renderHomeStandings==='function')renderHomeStandings();
+  else if(host)host.innerHTML='<div class="empty">กำลังโหลดตารางคะแนน...</div>';
   const scheduleCard=grid.querySelector('#homeMatches')?.closest('section.card');
   if(scheduleCard&&card.previousElementSibling!==scheduleCard)scheduleCard.insertAdjacentElement('afterend',card);
  }
@@ -3778,8 +3786,8 @@ body.satit-dark-mode .map-preview{background:#29283f;color:#f3f1f7}
   const wrapped=function(m,compact){
    let html=baseMatchMarkup(m,compact);
    const st=state.matchStatuses?.[m.i];
-   if(window.isAdmin&&(st==='Live'||st==='Live2')){
-    const label=st==='Live'?'◉ Live!':'◉ Live! (ครึ่งหลัง)';
+   if(window.isAdmin&&st==='Live'){
+    const label='• Live!';
     html=html.replace('<span class="match-status-wrap">','<span class="match-status-wrap"><span class="match-status-label is-live">'+label+'</span>');
    }
    return html;
@@ -4013,6 +4021,28 @@ body.satit-dark-mode .schedule-meta-grid>div{background:#29283f;border-color:#4b
 .rules-rich-editor:focus{border-color:#8e6a8b!important;box-shadow:0 0 0 3px rgba(109,92,174,.12)}
 #leagueRules{white-space:normal!important;overflow-wrap:anywhere}
 #cruciblePersonalFeatures>.feature-card:has(.theme-toggle){display:none!important}
+#home section.card:has(#miniStandings),
+#home section.card.home-mini-standings{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ grid-column:span 12!important;height:auto!important;max-height:none!important;
+}
+#miniStandings{display:block!important;visibility:visible!important;min-height:1px}
+#miniStandings .group-label{display:flex!important}
+#miniStandings .tablewrap{display:block!important}
+.match-live-special{
+ background:linear-gradient(110deg,#595887 0%,#72A5DB 100%)!important;
+ border-color:#595887!important;color:#fff!important;
+}
+.match-live-special .matchtop,
+.match-live-special .fixture-time,
+.match-live-special .fixture-club,
+.match-live-special .fixture-centre,
+.match-live-special .fixture-foot,
+.match-live-special .score{color:#fff!important}
+.match-live-special .match-status-label{color:#ff263b!important;background:transparent!important}
+.match-status-label.is-live{color:#e11d36!important;animation:statusBlink .8s infinite}
+.match-status-label.is-finished{color:#16834a!important;background:#e8f5ed!important}
+.match-finished{border-color:#d8e9df!important}
 </style>
 <script id="satit-user-requested-fixes-v2-script">
 (function(){
@@ -4133,219 +4163,6 @@ body.satit-dark-mode .schedule-meta-grid>div{background:#29283f;border-color:#4b
  // Keep the home mini-table and editor available after the page's normal render cycle.
  const run=()=>{installRulesEditor();const box=$('cruciblePersonalFeatures');if(box)box.querySelectorAll(':scope > .feature-card').forEach(card=>{if(card.querySelector('.theme-toggle'))card.remove()});};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
-})();
-</script>
-
-
-<style id="satit-youth-cup-requested-final-style">
-/* Requested fixture states */
-.match-live-special{
-  background:linear-gradient(110deg,#4E4D75 0%,#5A98D4 100%)!important;
-  border-color:#5A98D4!important;color:#fff!important;
-}
-.match-live-special .matchtop,
-.match-live-special .club,
-.match-live-special .score,
-.match-live-special .match-event-line,
-.match-live-special .fixture-foot{color:#fff!important}
-.match-status-label.is-live{
-  display:inline-flex;align-items:center;gap:5px;color:#d71935!important;
-  font-weight:900;animation:statusBlink .8s infinite;
-}
-.match-live-special .match-status-label.is-live{color:#fff!important}
-.match-status-label.is-finished{color:#218653!important;font-weight:750}
-.match-status-select.live-select{background:linear-gradient(110deg,#4E4D75,#5A98D4)!important;color:#fff!important}
-@keyframes statusBlink{0%,100%{opacity:1}50%{opacity:.25}}
-/* Viewer counter card */
-.vv-stat-card{max-width:100%;background:linear-gradient(145deg,#30304c,#414063);color:#fff;
- border:1px solid #5b5a7b;border-radius:15px;padding:15px;box-shadow:0 8px 24px #24223b12}
-.vv-stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:11px}
-.vv-badge{display:inline-flex;align-items:center;gap:7px;background:#ffffff16;color:#c9f3d7;
- border-radius:30px;padding:5px 9px;font:800 10px Inter,sans-serif;letter-spacing:.07em}
-.vv-dot{width:7px;height:7px;border-radius:50%;background:#48d58a;box-shadow:0 0 8px #48d58a}
-.vv-cycle{color:#d0ccda;font-size:10px;text-align:right}
-.vv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.vv-cell{min-width:0;background:#ffffff12;border:1px solid #ffffff1d;border-radius:11px;padding:12px}
-.vv-label{font-size:11px;color:#d0ccda;margin-bottom:4px}
-.vv-num{font:850 27px Inter,sans-serif;line-height:1.2;font-variant-numeric:tabular-nums;color:#fff}
-.vv-num-accent{color:#efc59b}
-.vv-sub{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:#d0ccda}
-.vv-sub strong{color:#fff}
-.vv-note{font-size:10px;color:#d0ccda;margin-top:10px;line-height:1.6}
-@media(max-width:420px){.vv-grid{grid-template-columns:1fr 1fr}.vv-num{font-size:23px}}
-/* Phase selector in the home standings module */
-.home-phase-select{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.home-phase-select button{border:1px solid #e2e0e9;background:#f7f6f9;color:#4b4962;border-radius:9px;padding:7px 10px;font-size:10px;font-weight:800}
-.home-phase-select button.active{background:#373653;color:#fff;border-color:#373653}
-</style>
-<script id="satit-youth-cup-requested-final-script">
-(function(){
- 'use strict';
- const $=id=>document.getElementById(id);
- const MAP_URL='https://maps.app.goo.gl/1pWY6EuHEYenq5QG9';
-
- /* Only three fixture states are used: upcoming, live and finished. */
- const requestedStatuses=[
-  ['Upcoming','กำลังจะถึงคิวแข่งขัน...'],
-  ['Live','◉ Live!'],
-  ['Finished','จบการแข่งขันเสร็จสิ้นแล้ว']
- ];
- if(typeof statusOptions!=='undefined'){
-  statusOptions.splice(0,statusOptions.length,...requestedStatuses);
- }
- if(typeof state!=='undefined'){
-  state.matchStatuses=state.matchStatuses||{};
-  (state.fixtures||[]).forEach((m,i)=>{if(!state.matchStatuses[i])state.matchStatuses[i]='Upcoming'});
-  Object.keys(state.matchStatuses).forEach(k=>{
-   if(state.matchStatuses[k]==='Live2')state.matchStatuses[k]='Live';
-  });
- }
- /* Replace the legacy four-option selector with the requested three options. */
- const previousMatchMarkup=window.matchMarkup;
- if(typeof previousMatchMarkup==='function'){
-  window.matchMarkup=function(m,compact){
-   let markup=previousMatchMarkup.apply(this,arguments);
-   const options=requestedStatuses.map(([value,label])=>`<option value="${value}" ${((state.matchStatuses?.[m.i]||'Upcoming')===value)?'selected':''}>${label}</option>`).join('');
-   markup=markup.replace(/(<select[^>]*class="[^"]*match-status-select[^"]*"[^>]*>)[\s\S]*?(<\/select>)/,
-    (all,start,end)=>start+options+end);
-   markup=markup.replace('กำลังจะเริ่ม...','กำลังจะถึงคิวแข่งขัน...');
-   markup=markup.replace('ยืนยันผลและเสร็จสิ้น','จบการแข่งขันเสร็จสิ้นแล้ว');
-   return markup;
-  };
- }
- /* Finished is a status confirmation only; score entry remains independent. */
- window.setCupMatchStatus=async function(i,v){
-  if(!window.isAdmin && !(typeof isAdmin!=='undefined'&&isAdmin))return;
-  if(!requestedStatuses.some(x=>x[0]===v))return;
-  if(!state.fixtures?.[i])return;
-  state.matchStatuses=state.matchStatuses||{};
-  state.matchStatuses[i]=v;
-  try{
-   localStorage.setItem('satitu13-youth-cup-state-v1',JSON.stringify(state));
-   if((window.isAdmin||(typeof isAdmin!=='undefined'&&isAdmin))&&typeof saveCloud==='function')await saveCloud();
-   if(typeof render==='function')render();
-   if(typeof toast==='function')toast(v==='Finished'?'ยืนยันว่าจบการแข่งขันแล้ว':'อัปเดตสถานะการแข่งขันแล้ว');
-  }catch(e){console.error(e);if(typeof toast==='function')toast('บันทึกสถานะไม่สำเร็จ: '+(e.message||''))}
- };
- window.setMatchStatus=function(i,v){return window.setCupMatchStatus(i,v==='Live!'?'Live':v)};
- /* Venue entry in the drawer goes straight to Google Maps, not to an in-app page. */
- const oldPaintDrawer=window.paintDrawer;
- if(typeof oldPaintDrawer==='function'){
-  window.paintDrawer=function(){
-   oldPaintDrawer.apply(this,arguments);
-   const venue=document.querySelector('#drawerNav .navitem[onclick*="venue"]');
-   if(venue){
-    venue.setAttribute('onclick',"window.location.href='"+MAP_URL+"'");
-    venue.setAttribute('aria-label','เปิดเส้นทางไปสนามแข่งขันใน Google Maps');
-   }
-  };
- }
- const oldGo=window.go;
- if(typeof oldGo==='function'){
-  window.go=function(id){
-   if(id==='venue'){window.location.href=MAP_URL;return}
-   return oldGo.apply(this,arguments);
-  };
- }
- /* The old announcement/photo card is retired from the homepage permanently. */
- function removeAnnouncementCard(){
-  const el=$('menuAnnouncement');
-  const card=el?.closest('section.card');
-  if(card)card.remove();
- }
- /* Visitor counter adapted from the supplied 08:00 Thailand-time cycle.
-    Browser-local storage is used because no shared analytics table was supplied. */
- const STORAGE='satit_youth_cup_view_stats_v1';
- const TZ=7*60*60*1000,DAY=86400000;
- const deviceKey=(()=>{
-  try{
-   let id=localStorage.getItem(STORAGE+'_device');
-   if(!id){id='device_'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(STORAGE+'_device',id)}
-   return id;
-  }catch(e){return 'session_'+Math.random().toString(36).slice(2)}
- })();
- function cycleKey(now=Date.now()){
-  const d=new Date(now+TZ-8*3600000);
-  return [d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
- }
- function weekKey(now=Date.now()){
-  const d=new Date(now+TZ-8*3600000);
-  const day=(d.getUTCDay()+6)%7;
-  d.setUTCDate(d.getUTCDate()-day);
-  return [d.getUTCFullYear(),String(d.getUTCMonth()+1).padStart(2,'0'),String(d.getUTCDate()).padStart(2,'0')].join('-');
- }
- function readStats(){
-  try{return JSON.parse(localStorage.getItem(STORAGE)||'null')||{day:cycleKey(),week:weekKey(),today:[],weekly:[],mobile:0,web:0}}
-  catch(e){return {day:cycleKey(),week:weekKey(),today:[],weekly:[],mobile:0,web:0}}
- }
- function isMobile(){return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)}
- function updateStats(){
-  let st=readStats(),d=cycleKey(),w=weekKey();
-  if(st.day!==d){st.day=d;st.today=[];st.mobile=0;st.web=0}
-  if(st.week!==w){st.week=w;st.weekly=[]}
-  st.today=Array.isArray(st.today)?st.today:[];
-  st.weekly=Array.isArray(st.weekly)?st.weekly:[];
-  if(!st.today.includes(deviceKey)){
-   st.today.push(deviceKey);
-   if(isMobile())st.mobile=(st.mobile||0)+1;else st.web=(st.web||0)+1;
-  }
-  if(!st.weekly.includes(deviceKey))st.weekly.push(deviceKey);
-  try{localStorage.setItem(STORAGE,JSON.stringify(st))}catch(e){}
-  const today=$('vv-today-total'),week=$('vv-week-total'),mob=$('vv-mobile-num'),web=$('vv-web-num'),cycle=$('vv-cycle-label');
-  if(today)today.textContent=st.today.length.toLocaleString('th-TH');
-  if(week)week.textContent=st.weekly.length.toLocaleString('th-TH');
-  if(mob)mob.textContent=Number(st.mobile||0).toLocaleString('th-TH');
-  if(web)web.textContent=Number(st.web||0).toLocaleString('th-TH');
-  if(cycle){
-   const [y,m,dd]=d.split('-');
-   cycle.textContent='รอบ 08:00 น. · '+dd+'/'+m+'/'+y;
-  }
- }
- function installStats(){
-  if(!$('vv-stat-box')){
-   const card=document.createElement('section');card.className='card s12';card.id='vv-stat-card';
-   card.innerHTML=`<div class="cardhead"><h2>👥 สถิติผู้ชมวันนี้</h2><span class="pill">THAILAND TIME</span></div>
-    <div id="vv-stat-box" class="vv-stat-card" aria-live="polite">
-     <div class="vv-stat-top"><span class="vv-badge"><i class="vv-dot"></i>LIVE STATS</span><span id="vv-cycle-label" class="vv-cycle">รอบ 08:00 น.</span></div>
-     <div class="vv-grid">
-      <div class="vv-cell"><div class="vv-label">ผู้ชมวันนี้</div><div id="vv-today-total" class="vv-num">0</div><div class="vv-sub"><span>มือถือ <strong id="vv-mobile-num">0</strong></span><span>·</span><span>เว็บ <strong id="vv-web-num">0</strong></span></div></div>
-      <div class="vv-cell"><div class="vv-label">ผู้ชมสะสมสัปดาห์นี้</div><div id="vv-week-total" class="vv-num vv-num-accent">0</div><div class="vv-sub">เริ่มนับใหม่ทุกวันจันทร์</div></div>
-     </div>
-     <div class="vv-note">นับอุปกรณ์ไม่ซ้ำ · รอบวัน 08:00–07:59 น. · สัปดาห์สะสมตั้งแต่วันจันทร์</div>
-    </div>`;
-   const grid=$('home')?.querySelector('.grid');
-   const standings=$('miniStandings')?.closest('section.card');
-   if(standings)standings.insertAdjacentElement('afterend',card);else grid?.appendChild(card);
-  }
-  updateStats();
- }
- /* Admin can choose LEAGUE PHASE or KNOCKOUT PHASE for the homepage standings. */
- function renderHomePhaseChoice(){
-  const host=$('miniStandings');if(!host)return;
-  const mode=state.homeTableMode||'groups';
-  const old=host.querySelector('.home-phase-select');
-  if(old)old.remove();
-  const bar=document.createElement('div');bar.className='home-phase-select';
-  bar.innerHTML=`<button type="button" class="${mode==='groups'?'active':''}" onclick="setHomeTableMode('groups')">LEAGUE PHASE</button>
-   <button type="button" class="${mode==='knockout'?'active':''}" onclick="setHomeTableMode('knockout')">KNOCKOUT PHASE</button>`;
-  const head=host.querySelector('.cardhead');
-  if(head)head.insertAdjacentElement('afterend',bar);else host.prepend(bar);
-  const adminSelect=host.querySelector('.home-table-admin select');
-  if(adminSelect){
-   adminSelect.innerHTML=`<option value="groups" ${mode==='groups'?'selected':''}>LEAGUE PHASE</option><option value="knockout" ${mode==='knockout'?'selected':''}>KNOCKOUT PHASE</option>`;
-  }
- }
- const previousRender=window.render;
- window.render=function(){
-  if(typeof previousRender==='function')previousRender.apply(this,arguments);
-  try{removeAnnouncementCard();installStats();renderHomePhaseChoice()}catch(e){console.warn('Requested home modules:',e)}
- };
- if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',()=>{removeAnnouncementCard();installStats();renderHomePhaseChoice()},{once:true});
- }else{
-  removeAnnouncementCard();installStats();renderHomePhaseChoice();
- }
- setInterval(()=>{try{updateStats()}catch(e){}},30000);
 })();
 </script>
 
