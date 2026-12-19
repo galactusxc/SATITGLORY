@@ -714,7 +714,17 @@ function playerNameLink(id,name){return `<span class="teamlink-name" onclick="op
 function teamMatchLink(id){let t=getTeam(id);return `<span class="teamlink-name" onclick="openTeamPublic('${id}')">${crest(id)}<span>${esc(t.name)}</span></span>`}
 function matchStatus(m){return state.matchStatuses?.[m.i]|| (state.liveMatches?.[m.i]?'Live!':(m.homeScore!==null&&m.awayScore!==null?'Full Time':'Up Coming...'))}
 function matchHTML(m){let status=matchStatus(m),live=status==='Live!',done=m.homeScore!==null&&m.awayScore!==null,title=state.matchTitles?.[m.i]||'';let date=({'2026-11-29':'อาทิตย์ 29 พ.ย.','2026-12-05':'เสาร์ 5 ธ.ค.','2026-12-06':'อาทิตย์ 6 ธ.ค.'})[m.date]||m.date;return `<div class="match ${live?'live-active':''}"><div class="matchtop"><span>คู่ที่ ${m.dayNo||m.i+1} · ${date} · ${timeFor(m)} น.</span><span>${esc(status)}</span></div>${m.note?`<div class="foot" style="margin:-2px 0 8px">${esc(m.note)}</div>`:''}${isAdmin?`<input class="match-title-edit" maxlength="120" placeholder="หัวข้อแมตช์" value="${esc(title)}" onchange="saveMatchTitle(${m.i},this.value)">`:title?`<div class="match-title-edit">${esc(title)}</div>`:''}<div class="versus"><div class="club">${teamMatchLink(m.a)}</div><div class="score">${done?m.homeScore+' : '+m.awayScore:'VS'}</div><div class="club">${teamMatchLink(m.b)}</div></div>${renderMatchEvents(m.i)}${isAdmin?`<div class="match-tools"><button class="btn sm" onclick="openMatchDetail(${m.i})">⚽ เหตุการณ์ผู้ทำประตู</button><select class="status-select" onchange="setMatchStatus(${m.i},this.value)"><option ${status==='Live!'?'selected':''}>Live!</option><option ${status==='Full Time'?'selected':''}>Full Time</option><option ${status==='HT'?'selected':''}>HT</option><option ${status==='Up Coming...'?'selected':''}>Up Coming...</option></select></div><div class="actions" style="margin-top:9px"><label class="foot">Home <input class="control" style="width:60px;background:#f5f4f7;color:#222" type="number" min="0" value="${state.scoreDrafts?.[m.i]?.homeScore??m.homeScore??''}" oninput="setScore(${m.i},'homeScore',this.value)"></label><label class="foot">Away <input class="control" style="width:60px;background:#f5f4f7;color:#222" type="number" min="0" value="${state.scoreDrafts?.[m.i]?.awayScore??m.awayScore??''}" oninput="setScore(${m.i},'awayScore',this.value)"></label><button class="btn primary sm" onclick="confirmScore(${m.i})">บันทึกสกอร์</button><button class="btn sm" onclick="clearScore(${m.i})">ล้าง</button></div>`:''}</div>`}
-function setMatchStatus(i,v){if(!isAdmin)return;state.matchStatuses=state.matchStatuses||{};state.matchStatuses[i]=v;state.liveMatches[i]=v==='Live!';save()}
+function setMatchStatus(i,v){
+ if(!isAdmin)return;
+ if(!['Scheduled','Live','Finished'].includes(v))return;
+ state.matchStatuses=state.matchStatuses||{};
+ state.liveMatches=state.liveMatches||{};
+ state.matchStatuses[Number(i)]=v;
+ state.liveMatches[Number(i)]=v==='Live';
+ save();
+ toast(v==='Live'?'ตั้งสถานะเป็น Live! แล้ว':v==='Finished'?'ยืนยันจบการแข่งขันแล้ว':'ตั้งสถานะกำลังแข่งขันแล้ว');
+}
+window.setMatchStatus=setMatchStatus;
 function schedule(){const dayCounts={};return state.fixtures.map((m,i)=>{const date=m.date||FIXTURE_ROWS[i]?.[4];dayCounts[date]=(dayCounts[date]||0)+1;return {...m,i,dayNo:dayCounts[date],date,start:m.start||FIXTURE_ROWS[i]?.[2],end:m.end||FIXTURE_ROWS[i]?.[3],note:(m.note??FIXTURE_ROWS[i]?.[5]??'')}})}
 function renderSchedule(){let ms=schedule(),groups=[['2026-11-29','วันอาทิตย์ที่ 29 พฤศจิกายน 2569 · 10 คู่',ms.filter(m=>m.date==='2026-11-29')],['2026-12-05','วันเสาร์ที่ 5 ธันวาคม 2569 · 9 คู่',ms.filter(m=>m.date==='2026-12-05')],['2026-12-06','วันอาทิตย์ที่ 6 ธันวาคม 2569 · 9 คู่',ms.filter(m=>m.date==='2026-12-06')]];document.getElementById('scheduleList').innerHTML=groups.map(([d,title,list])=>`<section class="card sectiongap"><div class="cardhead"><h2>${title}</h2><span class="pill">${list.length} คู่</span></div>${list.map(matchHTML).join('')}</section>`).join('');document.getElementById('homeMatches').innerHTML=`<div class="foot" style="margin-bottom:8px">โปรแกรมถัดไป · ${ms.find(m=>m.date>new Date().toISOString().slice(0,10))?esc(ms.find(m=>m.date>new Date().toISOString().slice(0,10)).date):'รออัปเดต'}</div>`+ms.filter(m=>m.date==='2026-11-29').map(matchHTML).join('')+`<button class="btn sm" onclick="go('schedule')">ดูโปรแกรมทั้งหมด 28 คู่ →</button>`}
 function matchEvents(i){state.matchEvents=state.matchEvents||{};if(!Array.isArray(state.matchEvents[i]))state.matchEvents[i]=[];return state.matchEvents[i]}
@@ -2989,9 +2999,20 @@ function matchMarkup(m,compact=false){
  const an=a?.name||(ko?({'A1':'อันดับ 1 สาย A','A2':'อันดับ 2 สาย A','B1':'อันดับ 1 สาย B','B2':'อันดับ 2 สาย B','L13':'ผู้แพ้คู่ที่ 13','L14':'ผู้แพ้คู่ที่ 14','W13':'ผู้ชนะคู่ที่ 13','W14':'ผู้ชนะคู่ที่ 14'}[KO_ROWS[m.i-12].a]||'รอผลรอบก่อนหน้า'):'รอทีม');
  const bn=b?.name||(ko?({'A1':'อันดับ 1 สาย A','A2':'อันดับ 2 สาย A','B1':'อันดับ 1 สาย B','B2':'อันดับ 2 สาย B','L13':'ผู้แพ้คู่ที่ 13','L14':'ผู้แพ้คู่ที่ 14','W13':'ผู้ชนะคู่ที่ 13','W14':'ผู้ชนะคู่ที่ 14'}[KO_ROWS[m.i-12].b]||'รอผลรอบก่อนหน้า'):'รอทีม');
  const date=m.date==='2026-12-19'?'19 ธ.ค. 2569':'20 ธ.ค. 2569';
+ const rawStatus=state.matchStatuses?.[m.i];
+ const status=(rawStatus==='Live!'||rawStatus==='Live')?'Live':(rawStatus==='Finished'||rawStatus==='จบการแข่งขัน')?'Finished':'Scheduled';
+ const statusLabel=status==='Live'?'• Live!':status==='Finished'?'จบการแข่งขัน':'กำลังแข่งขัน...';
+ const statusClass=status==='Live'?'status-live':status==='Finished'?'status-finished':'status-scheduled';
+ const statusUI=isAdmin
+  ?`<select class="match-status-select ${status==='Live'?'live-select':''}" aria-label="สถานะแมตช์ ${m.i+1}" onchange="setMatchStatus(${m.i},this.value)">
+     <option value="Scheduled" ${status==='Scheduled'?'selected':''}>กำลังแข่งขัน...</option>
+     <option value="Live" ${status==='Live'?'selected':''}>• Live!</option>
+     <option value="Finished" ${status==='Finished'?'selected':''}>จบการแข่งขัน</option>
+   </select>`
+  :`<span class="match-status-label ${statusClass}">${statusLabel}</span>`;
  const edit=isAdmin?`<div class="ko-admin"><label>${escv(an)} <input type="number" min="0" step="1" value="${state.scoreDrafts?.[m.i]?.homeScore??m.homeScore??''}" oninput="setScore(${m.i},'homeScore',this.value)"></label><b>:</b><label>${escv(bn)} <input type="number" min="0" step="1" value="${state.scoreDrafts?.[m.i]?.awayScore??m.awayScore??''}" oninput="setScore(${m.i},'awayScore',this.value)"></label><button class="btn primary sm" onclick="confirmScore(${m.i})">บันทึกผล</button><button class="btn sm" onclick="clearScore(${m.i})">ล้าง</button><button class="btn sm" onclick="openMatchDetail(${m.i})">เหตุการณ์</button></div>`:'';
  const badge=ko?(m.i<14?'SEMI-FINAL':m.i===14?'3RD PLACE':'FINAL'):m.note;
- return `<article class="match"><div class="matchtop"><span>คู่ที่ ${m.i+1} · ${date} · ${m.start} น.</span><span>${done?'FT':badge}</span></div><div class="versus"><div class="club">${crestHtml(a)}<span>${escv(an)}</span></div><div class="score">${done?m.homeScore+' : '+m.awayScore:'VS'}</div><div class="club">${crestHtml(b)}<span>${escv(bn)}</span></div></div>${!compact?`<div class="foot" style="margin-top:6px">${escv(badge)} · ${m.end} น.</div>`:''}${edit}${typeof renderMatchEvents==='function'&&a&&b?renderMatchEvents(m.i):''}</article>`;
+ return `<article class="match ${statusClass}"><div class="matchtop"><span>คู่ที่ ${m.i+1} · ${date} · ${m.start} น.</span><span>${done?'FT':badge}</span></div><div class="match-status-row"><span class="match-status-caption">สถานะการแข่งขัน</span>${statusUI}</div><div class="versus"><div class="club">${crestHtml(a)}<span>${escv(an)}</span></div><div class="score">${done?m.homeScore+' : '+m.awayScore:'VS'}</div><div class="club">${crestHtml(b)}<span>${escv(bn)}</span></div></div>${!compact?`<div class="foot" style="margin-top:6px">${escv(badge)} · ${m.end} น.</div>`:''}${edit}${typeof renderMatchEvents==='function'&&a&&b?renderMatchEvents(m.i):''}</article>`;
 }
 window.matchHTML=matchMarkup;
 function isGroupEliminated(id,group){
@@ -3042,6 +3063,9 @@ function renderHomeStandings(){
  const mode=state.homeTableMode||'groups';
  host.innerHTML=`<div class="cardhead"><h2>🏆 ตารางคะแนนการแข่งขัน</h2><span class="pill">LIVE STANDINGS</span></div>${mode==='groups'?groupTable('A',true)+groupTable('B',true):homeKnockoutMarkup()}${isAdmin?`<div class="home-table-admin"><label class="field"><span>แอดมิน · เลือกตารางที่แสดงหน้าแรก</span><select class="control" onchange="setHomeTableMode(this.value)"><option value="groups" ${mode==='groups'?'selected':''}>ตารางคะแนน Group A / B</option><option value="knockout" ${mode==='knockout'?'selected':''}>ผัง Knockout Phase</option></select></label></div>`:''}`;
 }
+window.renderHomeStandings=renderHomeStandings;
+state.matchStatuses=state.matchStatuses||{};
+schedule().forEach(m=>{if(!state.matchStatuses[m.i])state.matchStatuses[m.i]='Scheduled'});
 window.setHomeTableMode=function(v){if(!isAdmin||!['groups','knockout'].includes(v))return;state.homeTableMode=v;save()};
 function renderAssistTopSix(){
  const host=$('homeTopAssists');if(!host)return;
@@ -3710,8 +3734,8 @@ body.satit-dark-mode .map-preview{background:#29283f;color:#f3f1f7}
   card.classList.add('home-mini-standings','s12');
   card.style.display='block';card.style.visibility='visible';
   const host=$('miniStandings');
-  if(host&&typeof renderHomeStandings==='function')renderHomeStandings();
-  else if(host)host.innerHTML='<div class="empty">กำลังโหลดตารางคะแนน...</div>';
+  if(host&&typeof window.renderHomeStandings==='function')window.renderHomeStandings();
+  else if(host)host.innerHTML='<div class="empty">ไม่สามารถโหลดตารางคะแนนได้ · ตรวจสอบตัวแสดงผล</div>';
   const scheduleCard=grid.querySelector('#homeMatches')?.closest('section.card');
   if(scheduleCard&&card.previousElementSibling!==scheduleCard)scheduleCard.insertAdjacentElement('afterend',card);
  }
@@ -4165,6 +4189,72 @@ body.satit-dark-mode .schedule-meta-grid>div{background:#29283f;border-color:#4b
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
 </script>
+
+
+<style id="satit-youth-cup-standings-status-hotfix">
+/* Homepage standings: full-width, visible, with the reference image's two-group layout. */
+#home .grid > section.card:has(#miniStandings),
+#home .grid > section.card.home-mini-standings {
+  display:block!important; visibility:visible!important; opacity:1!important;
+  grid-column:1 / -1!important; width:100%!important; min-width:0!important;
+  height:auto!important; max-height:none!important; overflow:visible!important;
+}
+#miniStandings {
+  display:block!important; visibility:visible!important; opacity:1!important;
+  width:100%!important; min-width:0!important; min-height:80px!important;
+  border-radius:16px!important; padding:12px!important;
+  background:linear-gradient(135deg,#D29D71 0%,#32314D 100%)!important;
+  color:#29283f!important; box-sizing:border-box!important;
+}
+#miniStandings > .cardhead {display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;margin:0 0 12px!important}
+#miniStandings > .cardhead h2 {font-size:clamp(17px,3vw,25px)!important;color:#29283f!important}
+#miniStandings > .cardhead .pill {background:#fff8e9!important;color:#68563b!important;border:1px solid #e5d5b7!important}
+#miniStandings .group-label {
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ width:100%!important;margin:12px 0 6px!important;padding:7px 0!important;
+ background:linear-gradient(180deg,#585685,#373653)!important;color:#fff!important;
+ border:0!important;border-radius:0!important;
+}
+#miniStandings .group-label b {color:#fff!important;font-size:clamp(15px,2.6vw,22px)!important}
+#miniStandings .group-label span {color:#e0ddeb!important;font-size:clamp(10px,1.7vw,15px)!important}
+#miniStandings .tablewrap {
+ width:100%!important;max-width:100%!important;overflow-x:auto!important;
+ margin:8px 0 14px!important;border-radius:17px!important;
+ background:linear-gradient(180deg,#585685,#373653)!important;
+ border:1px solid #77749a!important;box-sizing:border-box!important;
+}
+#miniStandings .group-table {width:100%!important;min-width:0!important;table-layout:auto!important;background:transparent!important;color:#fff!important}
+#miniStandings .group-table th {background:#373653!important;color:#e2dfef!important;border-color:#77749a!important;padding:13px 7px!important;font-size:clamp(11px,1.8vw,16px)!important}
+#miniStandings .group-table td {background:transparent!important;color:#fff!important;border-color:#ffffff25!important;padding:13px 7px!important;font-size:clamp(11px,1.9vw,16px)!important}
+#miniStandings .group-table .gt-team {display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;text-align:left!important}
+#miniStandings .group-table .gt-team img {width:34px!important;height:34px!important;min-width:34px!important;object-fit:contain!important}
+#miniStandings .group-table .gt-team span {font-size:clamp(11px,1.9vw,16px)!important;font-weight:750!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#fff!important}
+#miniStandings .home-table-admin {display:block!important;visibility:visible!important;margin-top:12px!important;padding:10px!important;background:#ffffffdf!important;border-radius:10px!important}
+#miniStandings .home-table-admin .field {display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin:0!important}
+#miniStandings .home-table-admin select {min-width:220px!important}
+/* Per-match status selector and states. Status does not depend on score entry. */
+.match-status-row {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:7px 0 10px!important}
+.match-status-caption {font-size:11px!important;color:var(--muted,#777)!important}
+.match-status-select {min-height:34px!important;max-width:220px!important;padding:6px 10px!important;border:1px solid #d8d5e2!important;border-radius:9px!important;background:#f7f6fa!important;color:#373653!important;font-size:12px!important;font-weight:800!important}
+.match-status-select.live-select {background:linear-gradient(110deg,#595887,#72A5DB)!important;color:#fff!important;border-color:#72A5DB!important}
+.match.status-live {background:linear-gradient(110deg,#595887 0%,#72A5DB 100%)!important;border:1px solid #72A5DB!important;color:#fff!important;border-radius:14px!important}
+.match.status-live .matchtop,.match.status-live .matchtop span,.match.status-live .versus,
+.match.status-live .club,.match.status-live .score,.match.status-live .foot,
+.match.status-live .match-status-caption {color:#fff!important}
+.match.status-finished {border-color:#299568!important}
+.match-status-label {font-size:12px!important;font-weight:850!important}
+.match-status-label.status-live {color:#e32636!important;animation:satitLiveBlink .85s steps(2,end) infinite!important}
+.match-status-label.status-finished {color:#218653!important}
+.match-status-label.status-scheduled {color:#777487!important}
+.match.status-live .match-status-label.status-live {color:#ff3047!important}
+@keyframes satitLiveBlink {50%{opacity:.18}}
+@media(max-width:520px) {
+ #miniStandings {padding:8px!important}
+ #miniStandings .group-table th,#miniStandings .group-table td {padding:10px 4px!important}
+ #miniStandings .group-table .gt-team img {width:27px!important;height:27px!important;min-width:27px!important}
+ #miniStandings .group-table .gt-team {gap:6px!important}
+}
+</style>
 
 </body>
 </html>
