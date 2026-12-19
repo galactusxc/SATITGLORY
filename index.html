@@ -1745,7 +1745,7 @@ img{max-width:100%}
 .match .club{min-width:0;overflow-wrap:anywhere}
 .match .score{min-width:74px}
 #myTeamMatches .match{margin:8px 0}
-#miniStandings{border-radius:12px;padding:6px;background:linear-gradient(135deg,#D29D71 0%,#32314D 100%)}#miniStandings .rankrow{color:#fff!important;border-bottom-color:#ffffff35!important}#miniStandings .ranknum,#miniStandings .rankrow strong{color:#fff!important}\n.feature-card{margin-top:12px;border:1px solid #e6e5ec;border-radius:15px;background:#fff;padding:15px;box-shadow:0 3px 14px #20203a0a}
+#miniStandings{border-radius:12px;padding:6px;background:linear-gradient(135deg,#EEDCB1 0%,#CA9B4A 100%)}#miniStandings .rankrow{color:#fff!important;border-bottom-color:#ffffff35!important}#miniStandings .ranknum,#miniStandings .rankrow strong{color:#fff!important}\n.feature-card{margin-top:12px;border:1px solid #e6e5ec;border-radius:15px;background:#fff;padding:15px;box-shadow:0 3px 14px #20203a0a}
 .feature-card h2{font-size:15px;margin:0 0 10px}
 .feature-card .field{margin:8px 0}
 .feature-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -3499,28 +3499,40 @@ setTimeout(()=>{if(isAdmin&&cloud&&state.tournamentKey===CUP_KEY){saveCloud().th
  // Theme and notification preferences are device-local settings (not tournament data).
  window.setPlatformTheme=function(dark){
   state.platformSettings=state.platformSettings||{};
+  state.preferences=state.preferences||{};
   state.platformSettings.theme=dark?'dark':'normal';
-  localStorage.setItem('satit-platform-settings',JSON.stringify(state.platformSettings));
-  applyPlatformTheme();renderPlatformSettings();
+  state.preferences.theme=dark?'dark':'normal';
+  try{localStorage.setItem('satit-platform-settings',JSON.stringify(state.platformSettings))}catch(e){}
+  if(typeof applyTheme==='function')applyTheme();
+  document.body.dataset.theme=dark?'dark':'normal';
+  applyPlatformTheme();
+  if(typeof save==='function')save();
+  renderPlatformSettings();
  };
  window.setPlatformSetting=function(key,value){
-  if(!['notifications','sound'].includes(key))return;
+  if(key!=='notifications')return;
   state.platformSettings=state.platformSettings||{};
-  state.platformSettings[key]=!!value;
-  localStorage.setItem('satit-platform-settings',JSON.stringify(state.platformSettings));
+  state.preferences=state.preferences||{};
+  state.platformSettings.notifications=!!value;
+  state.preferences.notificationEnabled=!!value;
+  try{localStorage.setItem('satit-platform-settings',JSON.stringify(state.platformSettings))}catch(e){}
+  if(typeof save==='function')save();
   renderPlatformSettings();
  };
  function applyPlatformTheme(){
-  const dark=state.platformSettings?.theme==='dark';
+  const dark=state.preferences?.theme==='dark'||state.platformSettings?.theme==='dark';
   document.body.classList.toggle('satit-dark-mode',dark);
+  document.body.dataset.theme=dark?'dark':'normal';
  }
  window.renderPlatformSettings=function(){
   try{const saved=JSON.parse(localStorage.getItem('satit-platform-settings')||'{}');state.platformSettings={...(state.platformSettings||{}),...saved}}catch(e){}
+  state.preferences=state.preferences||{};
   const p=state.platformSettings||{};
-  if($('themeToggle'))$('themeToggle').checked=p.theme==='dark';
-  if($('themeStatus'))$('themeStatus').textContent=p.theme==='dark'?'มืด':'ปกติ';
-  if($('notifyToggle'))$('notifyToggle').checked=p.notifications!==false;
-  if($('soundToggle'))$('soundToggle').checked=p.sound!==false;
+  const dark=state.preferences.theme==='dark'||p.theme==='dark';
+  const notifications=state.preferences.notificationEnabled!==false&&p.notifications!==false;
+  if($('themeToggle'))$('themeToggle').checked=dark;
+  if($('themeStatus'))$('themeStatus').textContent=dark?'มืด':'ปกติ';
+  if($('notifyToggle'))$('notifyToggle').checked=notifications;
   applyPlatformTheme();
  };
 
@@ -3662,24 +3674,23 @@ body.satit-dark-mode .map-preview{background:#29283f;color:#f3f1f7}
  window.paintDrawer=function(){
   const host=$('drawerNav');if(!host)return;
   host.innerHTML=`
+   ${navItem('home','Home.webp','หน้าแรก','⌂')}
    ${navItem('schedule','Pro.webp','โปรแกรมและผลการแข่งขัน','▦')}
    ${navItem('standings','table.webp','ตารางคะแนนรอบแบ่งกลุ่ม','🏆')}
    ${navItem('teams','team.webp','ทีมที่เข้าร่วมการแข่งขัน','♟️')}
    ${navItem('honors','flag.webp','เกียรติยศทีมและรางวัล','⚜️')}
-   <section class="drawer-settings">
-    <button class="navitem drawer-settings-trigger" type="button" aria-expanded="false" onclick="toggleDrawerSettings(this)">
-     ${logo('settings.webp','การตั้งค่าการใช้งาน')}<span class="nav-fallback">⚙️</span><span>การตั้งค่าการใช้งาน</span><span class="drawer-chevron">⌄</span>
-    </button>
-    <div class="drawer-settings-panel" hidden>
-     <div class="drawer-setting-row"><div><b>ธีมปัจจุบัน</b><small id="themeStatus">ปกติ</small></div><label class="switch"><input id="themeToggle" type="checkbox" onchange="setPlatformTheme(this.checked)"><span class="switch-track"></span></label></div>
-     <div class="drawer-setting-row"><div><b>การแจ้งเตือน</b><small>เปิด / ปิดการแจ้งเตือนภายในแอป</small></div><label class="switch"><input id="notifyToggle" type="checkbox" onchange="setPlatformSetting('notifications',this.checked)"><span class="switch-track"></span></label></div>
-     <div class="drawer-setting-row"><div><b>เสียงแจ้งเตือน</b><small>เปิด / ปิดเสียงแจ้งเตือน</small></div><label class="switch"><input id="soundToggle" type="checkbox" onchange="setPlatformSetting('sound',this.checked)"><span class="switch-track"></span></label></div>
-    </div>
-   </section>
-   ${navItem('venue','pgs.webp','ระบบนำทางมายังสนามแข่งขัน','📍')}
+   ${navItem('venue','gps.webp','ระบบนำทางมายังสนามแข่งขัน','📍')}
    ${navItem('message','Ib.webp','ติดต่อผู้จัดการสนาม','✉️')}
    ${navItem('inbox','Ib.webp','กล่องข้อความผู้ดูแลระบบ','📩')}
-   ${navItem('home','Home.webp','หน้าแรก','⌂')}`;
+   <section class="drawer-settings">
+    <button class="navitem drawer-settings-trigger" type="button" aria-expanded="false" onclick="toggleDrawerSettings(this)">
+     ${logo('settings.webp','การตั้งค่าการใช้งาน')}<span class="nav-fallback">⚙️</span><span>การตั้งค่าการใช้งาน</span><span class="drawer-chevron">⌃</span>
+    </button>
+    <div class="drawer-settings-panel" hidden>
+     <div class="drawer-setting-row"><div><b>ธีมปกติ / โหมดมืด</b><small id="themeStatus">ปกติ</small></div><label class="switch"><input id="themeToggle" type="checkbox" onchange="setPlatformTheme(this.checked)"><span class="switch-track"></span></label></div>
+     <div class="drawer-setting-row"><div><b>การแจ้งเตือน</b><small>เปิด / ปิดการแจ้งเตือนภายในแอปและเสียง</small></div><label class="switch"><input id="notifyToggle" type="checkbox" onchange="setPlatformSetting('notifications',this.checked)"><span class="switch-track"></span></label></div>
+    </div>
+   </section>`;
   renderPlatformSettings();
  };
  window.toggleDrawerSettings=function(button){
@@ -3857,9 +3868,19 @@ body.satit-dark-mode .map-preview{background:#29283f;color:#f3f1f7}
 </script>
 <style id="satit-youth-cup-final-refinement-style">
 /* Final menu and layout refinements */
+/* User-requested homepage standings presentation */
+.home-mini-standings #miniStandings>.group-label{display:none!important}
+.home-mini-standings #miniStandings{background:linear-gradient(135deg,#EEDCB1 0%,#CA9B4A 100%)!important}
+
 #home section.card:has(#miniStandings){display:block!important;visibility:visible!important;}
 #home section.card.home-mini-standings{display:block!important;visibility:visible!important;}
-.drawer-settings{border-bottom:1px solid #eceaf0;margin:2px 0 7px;padding-bottom:6px}
+.drawer-settings{border-top:1px solid #eceaf0;border-bottom:0;margin:12px 0 2px;padding-top:10px;padding-bottom:0}
+.drawer-settings-trigger{margin-top:0}
+.drawer-settings-panel{border-left-color:#d8c8b4}
+body[data-theme="dark"] .drawer-settings{border-top-color:#414257}
+body[data-theme="dark"] .drawer-settings-panel{background:#202136;border-left-color:#77718f}
+body[data-theme="dark"] .drawer-setting-row{color:#f2f0fa}
+body[data-theme="dark"] .drawer-setting-row small{color:#c1bfd2}
 .drawer-settings-trigger{width:100%}
 .drawer-chevron{margin-left:auto;color:#8d8a9d;font-size:18px}
 .drawer-settings-panel{margin:0 8px 8px 42px;padding:4px 10px;border-left:2px solid #e7d9cd;background:#faf9fb;border-radius:0 10px 10px 0}
@@ -3919,8 +3940,11 @@ body.satit-dark-mode .schedule-meta-grid>div{background:#29283f;border-color:#4b
  #home .grid>section.card:has(#homeMatches){grid-column:span 8}
 }
 @media(max-width:700px){#home section.card.home-mini-standings{grid-column:span 12!important}}
-/* Remove the obsolete theme / notification settings block from the drawer */
-.drawer-settings{display:none!important}
+/* Drawer settings are restored and remain as the final menu section. */
+/* Drawer theme is a two-state switch: normal <-> dark. */
+body[data-theme="normal"]{color-scheme:light}
+body[data-theme="dark"]{color-scheme:dark}
+
 /* Announcement rich-text tools */
 .announcement-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
 .announcement-toolbar .btn{min-width:34px}
